@@ -112,5 +112,20 @@ def activate_from_ir(season: int, league_id: int, team_id: int, scoring_period: 
     return _fetch(url, method="POST", body=json.dumps(body))
 
 
+def submit_claim(season: int, league_id: int, team_id: int, scoring_period: int, add_player: int,
+                 drop_player: int | None, drop_slot: int | None, bid: int) -> tuple[int, str]:
+    """A FAAB waiver claim: WAIVER/EXECUTE with ADD (+ optional DROP), the shape this league records for
+    our own pending claims. Processed by ESPN at the next Tue/Fri/Sun 12 PM ET run."""
+    items = [{"playerId": int(add_player), "type": "ADD", "fromTeamId": 0, "toTeamId": int(team_id),
+              "fromLineupSlotId": -1, "toLineupSlotId": -1}]
+    if drop_player:
+        items.append({"playerId": int(drop_player), "type": "DROP", "fromTeamId": int(team_id), "toTeamId": 0,
+                      "fromLineupSlotId": int(drop_slot if drop_slot is not None else 12), "toLineupSlotId": -1})
+    body = {"isLeagueManager": False, "teamId": int(team_id), "type": "WAIVER", "bidAmount": int(bid),
+            "scoringPeriodId": int(scoring_period), "executionType": "EXECUTE", "items": items}
+    url = f"{WRITES}/seasons/{season}/segments/0/leagues/{league_id}/transactions/"
+    return _fetch(url, method="POST", body=json.dumps(body))
+
+
 def my_swid() -> str:
     return bro_eval("decodeURIComponent((document.cookie.match(/SWID=([^;]+)/)||[])[1]||'')")

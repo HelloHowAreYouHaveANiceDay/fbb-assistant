@@ -33,19 +33,21 @@ LEVERS: dict[str, Lever] = {
     "sd_scale": Lever(1.0, C, 0.5, 2.0, help="multiplier on per-player game sd (calibrates P(win))"),
     "opp_lineup_model": Lever("optimal", P, choices=("optimal", "historical"), help="opponent future starts model"),
     # season vs week
-    "ros_weight": Lever(1.0, P, 0.0, 5.0, help="rest-of-season asset value vs this week's P(win); anti-churn"),
-    "protect_top_n": Lever(6, S, 0, 12, help="top-N by ROS value are never dropped"),
+    "ros_weight": Lever(0.5, P, 0.0, 5.0, help="drop cost = max(0, ros_drop - ros_add) x games14_drop x ros_weight (pts); anti-churn"),
+    "protect_top_n": Lever(9, S, 0, 12, help="top-N by ROS value are never dropped"),
     "ros_horizon_days": Lever(28, P, 7, 120, help="ROS look-ahead"),
     "playoff_weight": Lever(1.0, P, 1.0, 3.0, help="multiplier on ROS value in playoff weeks"),
     # pickups
-    "min_gain": Lever(0.02, P, 0.0, 0.2, help="minimum dU to make a claim"),
-    "churn_cost": Lever(0.005, P, 0.0, 0.05, help="U cost per add/drop"),
-    "reserve_adds": Lever(1, P, 0, 3, help="adds held back for injuries until the matchup's last window"),
-    "max_adds_per_window": Lever(3, P, 1, 7, help="cap per Tue/Fri/Sun process"),
-    "candidate_n": Lever(25, X, 5, 100, help="free agents searched per window"),
-    "readd_cooldown_days": Lever(7, P, 0, 30, help="don't re-claim a man we dropped within N days"),
+    "min_gain": Lever(4.0, P, 0.0, 20.0, help="minimum projected points a claim must net over its window"),
+    "churn_cost": Lever(0.0, P, 0.0, 10.0, help="projected-points cost charged per add"),
+    "reserve_adds": Lever(0, P, 0, 3, help="adds held back for injuries until the matchup's last window"),
+    "max_adds_per_window": Lever(7, P, 1, 7, help="cap per Tue/Fri/Sun process"),
+    "candidate_n": Lever(30, X, 5, 100, help="free agents searched per window"),
+    "readd_cooldown_days": Lever(2, P, 0, 30, help="don't re-claim a man we dropped within N days (ESPN waiver = 48 h)"),
+    # (claim levers above are in projected POINTS: the live claim path is fbb/streaming.py, backtested in docs/streaming.md
+    #  with exactly these values as policy S; the P(win)-objective planner will rescale them when it lands)
     # FAAB
-    "faab_mode": Lever("zero", P, choices=("zero", "contested"), help="$0 always, or bid on contested claims"),
+    "faab_mode": Lever("min", P, choices=("min",), help="always bid the league minimum ($0 in 2027); 'contested' not built yet"),
     "faab_shadow_price": Lever(1.0, P, 0.0, 5.0, help="value of $1 kept (dU x100), scaled by weeks left"),
     "faab_max_frac": Lever(0.25, S, 0.0, 1.0, help="max share of remaining budget on one claim"),
     # games cap
