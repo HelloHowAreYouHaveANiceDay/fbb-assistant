@@ -66,7 +66,8 @@ def is_stale(last_date: str | None, date: str) -> bool:
 
 
 def project_v1(builder: Builder | None, model: dict | None, pid: int, team: int | None, opp: int | None,
-               home: bool, date: str, has_game: bool, injury: str | None) -> tuple[float, str, dict] | None:
+               home: bool, date: str, has_game: bool, injury: str | None,
+               dtd: float = DTD_FACTOR) -> tuple[float, str, dict] | None:
     """(value, note, inputs) or None when v1 can't project him (caller falls back to v0)."""
     if builder is None or model is None or team is None or opp is None:
         return None
@@ -80,5 +81,5 @@ def project_v1(builder: Builder | None, model: dict | None, pid: int, team: int 
     if injury in OUT_STATUSES:
         return 0.0, injury, inputs
     if injury == "DAY_TO_DAY":
-        return base * DTD_FACTOR, "DTD", inputs
+        return base * dtd, "DTD", inputs
     return base, "", inputs

@@ -36,7 +36,7 @@ def split_avgs(player: dict, season: int) -> dict:
     return out
 
 
-def project(player: dict, season: int, has_game: bool, injury: str | None) -> tuple[float, str, dict]:
+def project(player: dict, season: int, has_game: bool, injury: str | None, dtd: float = DTD_FACTOR) -> tuple[float, str, dict]:
     avgs = split_avgs(player, season)
     w = {k: v for k, v in WEIGHTS.items() if k in avgs}
     base = sum(avgs[k] * v for k, v in w.items()) / sum(w.values()) if w else 0.0
@@ -45,5 +45,5 @@ def project(player: dict, season: int, has_game: bool, injury: str | None) -> tu
     if injury in OUT_STATUSES:
         return 0.0, injury, avgs
     if injury == "DAY_TO_DAY":
-        return base * DTD_FACTOR, "DTD", avgs
+        return base * dtd, "DTD", avgs
     return base, "", avgs
