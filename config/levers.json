@@ -1,0 +1,3 @@
+{
+  "_comment": "Overrides of fbb/levers.py defaults. Change only by PR with the evidence (backtest / calibration / shadow report). Unknown keys are an error."
+}
