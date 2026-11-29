@@ -95,13 +95,62 @@ def build_men(team, games, now_ms: int, v1=None) -> list[Man]:
     return men
 
 
+IR_OK = {"OUT", "INJURY_RESERVE"}       # ESPN lets only these sit in an IR slot
+
+
+def plan_ir(men: list[Man], ir_slots: int) -> tuple[list[dict], list[Man]]:
+    """IR housekeeping (league has IR roster lock ON: a healthy man on IR blocks every claim).
+    Returns (LINEUP moves, healthy IR men that still need a DROP to come off IR).
+    - healthy IR man + an OUT active man -> swap them (no drop needed)
+    - free IR slot + an OUT active man   -> move him to IR (frees a bench spot)"""
+    on_ir = [m for m in men if m.slot == IR]
+    healthy = [m for m in on_ir if (m.extra.get("inj") or "ACTIVE") not in IR_OK and not m.locked]
+    out_active = sorted([m for m in men if m.slot != IR and (m.extra.get("inj") or "") in IR_OK and not m.locked
+                         and IR in m.eligible], key=lambda m: m.value)
+    moves, stuck = [], []
+    for h in healthy:
+        if out_active:
+            o = out_active.pop(0)
+            moves += [{"playerId": h.pid, "fromLineupSlotId": IR, "toLineupSlotId": BENCH},
+                      {"playerId": o.pid, "fromLineupSlotId": o.slot, "toLineupSlotId": IR}]
+        else:
+            stuck.append(h)
+    free = ir_slots - len(on_ir)
+    for o in out_active[:max(free, 0)]:
+        moves.append({"playerId": o.pid, "fromLineupSlotId": o.slot, "toLineupSlotId": IR})
+    return moves, stuck
+
+
+def alert_once(con, key: str) -> bool:
+    con.execute("CREATE TABLE IF NOT EXISTS alert_sent (key TEXT PRIMARY KEY, at TEXT)")
+    if con.execute("SELECT 1 FROM alert_sent WHERE key=?", (key,)).fetchone():
+        return False
+    con.execute("INSERT INTO alert_sent VALUES (?,?)", (key, db.now()))
+    con.commit()
+    return True
+
+
 def cmd_lineup(a) -> int:
     con = db.connect()
     lg, team, games, period = load_day(a.period)
     db.snapshot(con, "league_roster", {"settings": lg["settings"]["rosterSettings"], "team": team}, SEASON, LEAGUE, period)
     counts = lg["settings"]["rosterSettings"]["lineupSlotCounts"]
     now_ms = int(time.time() * 1000)
-    men = build_men(team, games, now_ms, v1_context(games, now_ms))
+    v1 = v1_context(games, now_ms)
+    men = build_men(team, games, now_ms, v1)
+    ir_moves, ir_stuck = plan_ir(men, int(counts.get(str(IR), 0)))
+    ir_lines = []
+    if ir_moves and a.send:
+        st, body = espn.set_lineup(SEASON, LEAGUE, team["id"], period, ir_moves)
+        by0 = {m.pid: m for m in men}
+        ir_lines = [f"  IR: {by0[mv['playerId']].name}: {SLOTS.get(mv['fromLineupSlotId'])} -> {SLOTS.get(mv['toLineupSlotId'])}"
+                    for mv in ir_moves] + ([] if st == 200 else [f"  IR move FAILED: HTTP {st} {body[:200]}"])
+        _, team, games, _ = load_day(period)
+        men = build_men(team, games, now_ms, v1)
+    for h in ir_stuck:
+        if alert_once(con, f"ir-stuck:{period}:{h.pid}"):
+            ir_lines.append(f"  ACTION NEEDED: {h.name} is healthy on IR ({h.extra.get('inj')}, proj {h.value:.1f}) and no active "
+                            f"player is OUT -- activating him needs a DROP. IR roster lock blocks every claim until then.")
     model = "v1" if any(m.extra["inputs"].get("model") == "v1" for m in men) else "v0-blend"
     target = optimise(men, counts)
     moves = moves_for(men, target)
@@ -123,11 +172,13 @@ def cmd_lineup(a) -> int:
                       m.slot, target.get(m.pid, m.slot), int(m.locked)) for m in men])
     con.commit()
 
-    if not moves and a.quiet:
+    if not moves and a.quiet and not ir_lines:
         return 0
     n_games = sum(1 for m in men if m.has_game and m.slot != IR)
     print(f"Barchskitball lineup, scoring period {period}: {n_games} of our men play today. "
           f"Projected {t0:.1f} -> {t1:.1f} pts ({model}).")
+    for l in ir_lines:
+        print(l)
     by = {m.pid: m for m in men}
     for mv in moves:
         m = by[mv["playerId"]]

@@ -99,5 +99,18 @@ def set_lineup(season: int, league_id: int, team_id: int, scoring_period: int, m
     return _fetch(url, method="POST", body=json.dumps(body))
 
 
+def activate_from_ir(season: int, league_id: int, team_id: int, scoring_period: int, ir_player: int,
+                     drop_player: int, drop_slot: int) -> tuple[int, str]:
+    """IR -> bench for one man plus a DROP to make room, in one ROSTER/EXECUTE (the shape this league
+    records for it: LINEUP 13->12 + DROP fromTeam=us toTeam=0, slot -> -1)."""
+    body = {"isLeagueManager": False, "teamId": int(team_id), "type": "ROSTER", "scoringPeriodId": int(scoring_period),
+            "executionType": "EXECUTE",
+            "items": [{"playerId": int(ir_player), "type": "LINEUP", "fromLineupSlotId": 13, "toLineupSlotId": 12},
+                      {"playerId": int(drop_player), "type": "DROP", "fromTeamId": int(team_id), "toTeamId": 0,
+                       "fromLineupSlotId": int(drop_slot), "toLineupSlotId": -1}]}
+    url = f"{WRITES}/seasons/{season}/segments/0/leagues/{league_id}/transactions/"
+    return _fetch(url, method="POST", body=json.dumps(body))
+
+
 def my_swid() -> str:
     return bro_eval("decodeURIComponent((document.cookie.match(/SWID=([^;]+)/)||[])[1]||'')")
