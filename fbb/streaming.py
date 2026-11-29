@@ -39,15 +39,56 @@ class Player:
     on_ir: bool = False
 
 
-@dataclass
-class Params:
-    core_n: int = 9            # top-N by ROS rate are never dropped
-    min_gain: float = 4.0      # projected points an add must net over the horizon
-    cap_aware: bool = True     # value windows with the games-cap DP
-    asset_weight: float = 0.5  # cost of dropping a better asset = (ros_y - ros_x) x games14_y x weight
-    bid: int = 0
-    pool_top: int = 30         # FAs evaluated (by own projected horizon points)
-    backups: int = 2           # alternates listed per claim (same drop; first that succeeds wins)
+# Tunables, named after the planner levers (design PR #3, fbb/levers.py -- not imported: it isn't on main).
+# Every public function takes ONE `levers` dict; missing keys fall back to these defaults, so the dict
+# from fbb.levers.load() can be passed straight in later.
+DEFAULT_LEVERS = {
+    "protect_top_n": 9,          # top-N of our roster by ROS rate are never dropped
+    "min_gain": 4.0,             # projected points an add must net over its window
+    "ros_weight": 0.5,           # asset cost of a drop = max(0, ros_drop - ros_add) x games14_drop x ros_weight
+    "churn_cost": 0.0,           # flat projected-points cost charged per add
+    "reserve_adds": 0,           # acquisitions of the matchup's 7 held back for later in the week
+    "max_adds_per_window": 7,    # claims filed per waiver process
+    "candidate_n": 30,           # FAs evaluated per process (by own projected window points)
+    "readd_cooldown_days": 2,    # don't re-claim a man we dropped within N days (ESPN waiver = 48 h)
+    "faab_mode": "min",          # "min": always bid the league minimum ($0 in 2027)
+    "min_bid": 0,
+    "cap_planning": True,        # value windows / plan lineups with the games-cap DP
+    "cap_safety_games": 0,       # plan as if the cap were this many games lower
+    "p_play_healthy": 1.0,       # availability multipliers by ESPN/NBA status for TODAY's value
+    "p_play_dtd": 0.75,
+    "p_play_out": 0.0,
+    "backups": 2,                # alternates listed per claim (same drop; first that succeeds wins)
+}
+
+
+def levers_of(levers: dict | None) -> dict:
+    out = dict(DEFAULT_LEVERS)
+    out.update(levers or {})
+    return out
+
+
+def availability(status: str | None, levers: dict | None = None) -> float:
+    lv = levers_of(levers)
+    s = (status or "").upper()
+    if s in ("OUT", "SUSPENSION", "INJURY_RESERVE"):
+        return lv["p_play_out"]
+    if s in ("DAY_TO_DAY", "QUESTIONABLE", "DOUBTFUL"):
+        return lv["p_play_dtd"]
+    return lv["p_play_healthy"]
+
+
+def claimable(pid: int, our_drops_ms: dict, now_ms: int, levers: dict | None = None) -> bool:
+    """False while a man we dropped is inside the re-add cooldown."""
+    t = our_drops_ms.get(pid)
+    return t is None or now_ms - t >= levers_of(levers)["readd_cooldown_days"] * 86400000
+
+
+def bid_for(claim_gain: float, faab_left: int, levers: dict | None = None) -> int:
+    lv = levers_of(levers)
+    if lv["faab_mode"] == "min":
+        return min(lv["min_bid"], faab_left)
+    raise ValueError(f"unknown faab_mode {lv['faab_mode']}")
 
 
 @dataclass
@@ -171,7 +212,7 @@ def todays_starts(curves: list[list[float]], gp_so_far: int, cap: int | None) ->
 
 
 # ---------------------------------------------------------------- IR management
-def ir_moves(active: list[Player], ir: list[Player], params: Params) -> list[Move]:
+def ir_moves(active: list[Player], ir: list[Player], levers: dict | None = None) -> list[Move]:
     """Moves that clear the IR roster lock and use free IR slots.
 
     1. Every IR man who is no longer IR-eligible must come back. He takes a free active spot, else swaps
@@ -181,7 +222,7 @@ def ir_moves(active: list[Player], ir: list[Player], params: Params) -> list[Mov
     moves: list[Move] = []
     act = list(active)
     irl = list(ir)
-    core = _core(act + irl, params.core_n)
+    core = _core(act + irl, levers_of(levers)["protect_top_n"])
     for p in [p for p in irl if (p.injury or "") not in IR_ELIGIBLE]:
         irl.remove(p)
         if len(act) < ACTIVE_LIMIT:
@@ -252,63 +293,66 @@ def window_value(active: list[Player], window: list[str], matchup_days: set, gp_
 
 def recommend_claims(active: list[Player], ir: list[Player], pool: list[Player], window: list[str],
                      matchup_days: list[str] | set, gp_so_far: int, cap: int | None, adds_left: int,
-                     params: Params = Params(), max_claims: int | None = None) -> list[Claim]:
+                     levers: dict | None = None, max_claims: int | None = None, faab_left: int = 40) -> list[Claim]:
     """Ranked claims for the next waiver process.
 
     active / ir: our roster AFTER the IR moves (call ir_moves first: with the IR lock on, a claim filed
     while an ineligible man sits on IR fails). pool: claimable free agents. window: dates from the claim's
-    first playable day; with cap_aware the rest of the current matchup is included so the cap DP sees it.
+    first playable day; with cap_planning the rest of the current matchup is included so the cap DP sees it.
     Greedy: best (add, drop) by net gain; repeat on the updated roster while gain > min_gain.
     """
+    lv = levers_of(levers)
+    adds_left = min(adds_left - lv["reserve_adds"], lv["max_adds_per_window"])
     if ir_locked(ir) or adds_left <= 0:
         return []
     mdays = set(matchup_days)
-    cap_eff = cap if params.cap_aware else None
+    cap_eff = None if (cap is None or not lv["cap_planning"]) else max(0, cap - lv["cap_safety_games"])
     roster = list(active)
     taken: set = set()
     claims: list[Claim] = []
     limit = min(adds_left, max_claims if max_claims is not None else adds_left)
     while len(claims) < limit:
         base = window_value(roster, window, mdays, gp_so_far, cap_eff)
-        core = _core(roster + ir, params.core_n)
+        core = _core(roster + ir, lv["protect_top_n"])
         drops: list = [p for p in roster if p.droppable and p.pid not in core]
         if len(roster) < ACTIVE_LIMIT:
             drops = [None] + drops
         cands = [x for x in pool if x.pid not in taken]
         cands.sort(key=lambda x: -sum(x.values.get(d, 0.0) for d in window))
-        cands = cands[:params.pool_top]
+        cands = cands[:lv["candidate_n"]]
         scored = []
         for x in cands:
             own = sum(x.values.get(d, 0.0) for d in window)
-            if own <= params.min_gain:
+            if own <= lv["min_gain"]:
                 break
             for y in drops:
                 rest = roster if y is None else [p for p in roster if p.pid != y.pid]
-                gain = window_value(rest + [x], window, mdays, gp_so_far, cap_eff) - base
+                gain = window_value(rest + [x], window, mdays, gp_so_far, cap_eff) - base - lv["churn_cost"]
                 if y is not None:
-                    gain -= max(0.0, y.ros - x.ros) * y.games14 * params.asset_weight
+                    gain -= max(0.0, y.ros - x.ros) * y.games14 * lv["ros_weight"]
                 scored.append((gain, x, y))
         if not scored:
             break
         # ties (common: the drop candidates are all bench men) -> drop the weakest asset, add the best one
         scored.sort(key=lambda t: (-round(t[0], 6), t[2].ros if t[2] is not None else -1.0, -t[1].ros))
         gain, x, y = scored[0]
-        if gain <= params.min_gain:
+        if gain <= lv["min_gain"]:
             break
         alts = [(x2.pid, round(g2, 2)) for g2, x2, y2 in scored[1:]
-                if (y2 is y or (y2 and y and y2.pid == y.pid)) and x2.pid != x.pid and g2 > params.min_gain][:params.backups]
-        claims.append(Claim(add=x.pid, drop=None if y is None else y.pid, bid=params.bid, gain=round(gain, 2),
-                            alternates=alts))
+                if (y2 is y or (y2 and y and y2.pid == y.pid)) and x2.pid != x.pid and g2 > lv["min_gain"]][:lv["backups"]]
+        claims.append(Claim(add=x.pid, drop=None if y is None else y.pid, bid=bid_for(gain, faab_left, lv),
+                            gain=round(gain, 2), alternates=alts))
         taken.add(x.pid)
         roster = [p for p in roster if y is None or p.pid != y.pid] + [x]
     return claims
 
 
 def recommend(active: list[Player], ir: list[Player], pool: list[Player], window: list[str], matchup_days,
-              gp_so_far: int, cap: int | None, adds_used: int, params: Params = Params()) -> dict:
-    """One call for production: IR moves first (clears the lock), then ranked claims on the fixed roster."""
-    mv = ir_moves(active, ir, params)
+              gp_so_far: int, cap: int | None, adds_used: int, levers: dict | None = None, faab_left: int = 40) -> dict:
+    """One call for production: IR moves first (clears the lock), then ranked claims on the fixed roster.
+    Returns {"ir_moves": [Move], "dropped": [pid], "claims": [Claim]}. Pure: nothing is sent."""
+    mv = ir_moves(active, ir, levers)
     act, irl, dropped = apply_ir_moves(active, ir, mv)
     claims = recommend_claims(act, irl, pool, window, matchup_days, gp_so_far, cap,
-                              MATCHUP_ADD_LIMIT - adds_used, params)
+                              MATCHUP_ADD_LIMIT - adds_used, levers, faab_left=faab_left)
     return {"ir_moves": mv, "dropped": dropped, "claims": claims}

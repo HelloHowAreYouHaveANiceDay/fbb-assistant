@@ -46,3 +46,8 @@ with every lineup decision and the per-player projections behind it. Back it up 
 matchup. Starters are PG, SG, SF, PF, C, G, SG/SF and PF/C, with 4 bench and 2 IR. Scoring:
 PTS 1, REB 1, AST 1.5, STL 2, BLK 2.5, TO -1, FGM 1, FGA -1, FTM 1, FTA -1, 3PM 0.5,
 FF -0.5, TECH -0.5.
+
+## Streaming research (not wired)
+
+`fbb/streaming.py`: pure claim / IR / games-cap planning functions (levers dict), recommend-only. Backtest and
+rules: `docs/streaming.md` (pre-registration `docs/streaming-prereg.md`).

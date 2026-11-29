@@ -26,7 +26,6 @@ from fbb.lineup import Man, optimise  # noqa: E402
 
 PROCESS_WEEKDAYS = {1, 4, 6}     # Tue, Fri, Sun (Mon = 0)
 WAIVER_MS = 48 * 3600 * 1000
-DTD = 0.75
 NO_SHOW_TEAM_GAMES = 3     # his team has played >= 3 games and he none: not available (unsigned / long-term out)
 PROTECT_NEW_GAMES = 5      # a man with no projection (no box-score history) can't be dropped before 5 games
 BENCH, IR = 12, 13
@@ -125,7 +124,7 @@ def make_player(C: Ctx, pid: int, D: str, days: list[str], report_date: str, tod
         if v is None:
             continue
         if today_report and d == D:
-            v = 0.0 if status == "Out" else v * (DTD if status in ("Questionable", "Doubtful") else 1.0)
+            v = v * st.availability(status)
         elif status == "Out" and missed_last:
             v = 0.0
         if no_show and not (today_report and d == D and status not in ("Out",) and status is not None):
@@ -143,12 +142,12 @@ def games_in(C: Ctx, team, start: dt.date, n: int) -> int:
     return sum(1 for i in range(n) if (start + dt.timedelta(days=i)).isoformat() in g)
 
 
-def run(C: Ctx, policy: str, params: st.Params | None = None, season_add_cap: int | None = None) -> dict:
+def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | None = None) -> dict:
     S = C.S
-    params = params or st.Params()
     streams = policy in ("S", "SC")
     cap_lineup = policy in ("BC", "SC")
-    params.cap_aware = policy == "SC"
+    params = st.levers_of(levers)
+    params["cap_planning"] = policy == "SC"
     active, ir = list(C.draft), []
     our_drops: dict[int, int] = {}
     res = {mp: {"pts": 0.0, "gp": 0, "adds": 0, "failed": 0, "forced_drops": 0, "ir_locked_processes": 0}
@@ -184,7 +183,7 @@ def run(C: Ctx, policy: str, params: st.Params | None = None, season_add_cap: in
                 while nxt.weekday() not in PROCESS_WEEKDAYS:
                     nxt += dt.timedelta(days=1)
                 horizon = [(start + dt.timedelta(days=i)).isoformat() for i in range((nxt - start).days)]
-                window = sorted(set(horizon) | ({d for d in mdates if d >= start.isoformat()} if params.cap_aware else set()))
+                window = sorted(set(horizon) | ({d for d in mdates if d >= start.isoformat()} if params["cap_planning"] else set()))
                 mk = lambda pid: make_player(C, pid, D, window, rep)  # noqa: E731
                 A = [p for p in map(mk, active) if p]
                 I = [p for p in map(mk, ir) if p]
@@ -206,7 +205,7 @@ def run(C: Ctx, policy: str, params: st.Params | None = None, season_add_cap: in
                             continue
                         if any(t_noon - WAIVER_MS < ts <= t_noon for ts in C.real_drops.get(pid, ())):
                             continue
-                        if pid in our_drops and t_noon - our_drops[pid] < WAIVER_MS:
+                        if not st.claimable(pid, our_drops, t_noon, params):
                             continue
                         if (C.P[D][pid][0]) is None:
                             continue                         # no projection: not a claim target
@@ -303,7 +302,7 @@ def main():
     ap.add_argument("--last-matchup", type=int)
     a = ap.parse_args()
     C = Ctx(a.season, a.max_date, a.last_matchup)
-    out = run(C, a.policy, st.Params(core_n=a.core_n, min_gain=a.min_gain))
+    out = run(C, a.policy, {"protect_top_n": a.core_n, "min_gain": a.min_gain})
     tot = sum(m["pts"] for m in out["matchups"].values())
     print(json.dumps({"total": round(tot, 1), "adds": out["season_adds"],
                       "failed": sum(m["failed"] for m in out["matchups"].values())}))

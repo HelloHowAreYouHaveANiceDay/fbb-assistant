@@ -74,24 +74,24 @@ def main():
     for pol in ("S", "SC"):
         best = None
         for c, g in GRID:
-            o = sim.run(C, pol, st.Params(core_n=c, min_gain=g))
+            o = sim.run(C, pol, {"protect_top_n": c, "min_gain": g})
             tot = round(sum(totals(o).values()), 1)
             res["grid"][f"{pol}|{c}|{g}"] = {"total": tot, "adds": o["season_adds"]}
             print(pol, c, g, tot, o["season_adds"], flush=True)
             key = (tot, c, g)
             if best is None or key > best:
                 best = key
-        chosen[pol] = {"core_n": best[1], "min_gain": best[2]}
+        chosen[pol] = {"protect_top_n": best[1], "min_gain": best[2]}
     res["chosen"] = chosen
     print("chosen", chosen, flush=True)
     # ---- every season: all policies ----
     for y, C in ctx.items():
         runs = {"B": sim.run(C, "B"), "BC": sim.run(C, "BC"), "A": sim.run(C, "A")}
         for pol in ("S", "SC"):
-            runs[pol] = sim.run(C, pol, st.Params(**chosen[pol]))
+            runs[pol] = sim.run(C, pol, dict(chosen[pol]))
             # secondary: the season's own historical rules (min bid $1 -> at most 40 adds with $40)
             if y != 2027:
-                runs[pol + "_40adds"] = sim.run(C, pol, st.Params(**chosen[pol]), season_add_cap=40)
+                runs[pol + "_40adds"] = sim.run(C, pol, dict(chosen[pol]), season_add_cap=40)
         chk = sim.actual_lineup_check(C)
         actual = {mp: v["espn"] for mp, v in chk.items()}
         out = {"actual_espn": {"total": round(sum(actual.values()), 1), "record": record(C, actual),
