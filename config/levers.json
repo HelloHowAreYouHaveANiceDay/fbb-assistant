@@ -1,3 +1,7 @@
 {
-  "_comment": "Overrides of fbb/levers.py defaults. Change only by PR with the evidence (backtest / calibration / shadow report). Unknown keys are an error."
+  "_comment": "Overrides of fbb/levers.py defaults. Change only by PR with the evidence (backtest / calibration / shadow report). Unknown keys are an error.",
+  "p_play_probable": 0.914,
+  "p_play_questionable": 0.5,
+  "p_play_doubtful": 0.021,
+  "p_play_dtd": 0.55
 }
