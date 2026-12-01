@@ -127,5 +127,17 @@ def submit_claim(season: int, league_id: int, team_id: int, scoring_period: int,
     return _fetch(url, method="POST", body=json.dumps(body))
 
 
+def cancel_claim(season: int, league_id: int, team_id: int, scoring_period: int, claim: dict) -> tuple[int, str]:
+    """Cancel one of OUR pending WAIVER claims: same items, executionType CANCEL, relatedTransactionId."""
+    items = [{"playerId": int(i["playerId"]), "type": i["type"], "fromTeamId": int(i.get("fromTeamId", 0)),
+              "toTeamId": int(i.get("toTeamId", 0)), "fromLineupSlotId": -1, "toLineupSlotId": -1}
+             for i in claim["items"]]
+    body = {"isLeagueManager": False, "isActingAsTeamOwner": False, "teamId": int(team_id), "type": "WAIVER",
+            "scoringPeriodId": int(scoring_period), "bidAmount": 0, "executionType": "CANCEL",
+            "relatedTransactionId": claim["id"], "items": items}
+    url = f"{WRITES}/seasons/{season}/segments/0/leagues/{league_id}/transactions/"
+    return _fetch(url, method="POST", body=json.dumps(body))
+
+
 def my_swid() -> str:
     return bro_eval("decodeURIComponent((document.cookie.match(/SWID=([^;]+)/)||[])[1]||'')")

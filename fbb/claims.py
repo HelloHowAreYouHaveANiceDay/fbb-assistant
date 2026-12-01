@@ -219,6 +219,19 @@ def alert_key(con, key: str) -> bool:
     return True
 
 
+def live_pending(team_id: int, period: int) -> list[dict]:
+    """Our WAIVER claims still waiting to process. ESPN leaves a cancelled claim's status as PENDING;
+    it's cancelled only if a CANCEL transaction points at it via relatedTransactionId."""
+    rows = {}
+    for sp in range(max(1, period - 3), period + 1):
+        for x in espn.league(SEASON, LEAGUE, ["mTransactions2"], scoringPeriodId=sp).get("transactions", []):
+            if x["teamId"] == team_id and x["type"] == "WAIVER":
+                rows[x["id"]] = x
+    canc = {x.get("relatedTransactionId") for x in rows.values() if x.get("executionType") == "CANCEL"}
+    return [x for x in rows.values() if x["status"] == "PENDING" and x.get("executionType") == "EXECUTE"
+            and x["id"] not in canc]
+
+
 def cmd_submit(a) -> int:
     con = db.connect()
     con.execute(SCHEMA)
@@ -235,6 +248,13 @@ def cmd_submit(a) -> int:
         return 2
     lg = espn.league(SEASON, LEAGUE, ["mTeam"])
     me = next(t for t in lg["teams"] if espn.my_swid() in (t.get("owners") or []))
+    live = live_pending(me["id"], plan["period"])
+    if live and not a.replace:
+        print(f"{len(live)} claim(s) of ours are already pending -- refusing to stack. Re-run with --replace to cancel them first.")
+        return 2
+    for x in live:
+        st, body = espn.cancel_claim(SEASON, LEAGUE, me["id"], plan["period"], x)
+        print(f"  cancel {x['id'][:8]} -> HTTP {st}")
     only = {int(i) for i in a.only.split(",")} if a.only else None
     results = []
     for i, c in enumerate(plan["claims"], 1):
@@ -260,6 +280,7 @@ def main(argv=None) -> int:
     s = sub.add_parser("submit")
     s.add_argument("plan_id", type=int)
     s.add_argument("--only")
+    s.add_argument("--replace", action="store_true", help="cancel our other pending claims first")
     a = ap.parse_args(argv)
     try:
         return {"recommend": cmd_recommend, "submit": cmd_submit, "cap-shadow": cmd_cap_shadow}[a.cmd](a)
