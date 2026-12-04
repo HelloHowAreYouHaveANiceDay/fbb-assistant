@@ -220,14 +220,15 @@ def alert_key(con, key: str) -> bool:
 
 
 def live_pending(team_id: int, period: int) -> list[dict]:
-    """Our WAIVER claims still waiting to process. ESPN leaves a cancelled claim's status as PENDING;
-    it's cancelled only if a CANCEL transaction points at it via relatedTransactionId."""
+    """Our WAIVER claims still waiting to process. ESPN leaves the original claim's status as PENDING forever;
+    once cancelled (CANCEL) or processed (PROCESS: EXECUTED / FAILED_*) a new row points at it via
+    relatedTransactionId."""
     rows = {}
     for sp in range(max(1, period - 3), period + 1):
         for x in espn.league(SEASON, LEAGUE, ["mTransactions2"], scoringPeriodId=sp).get("transactions", []):
             if x["teamId"] == team_id and x["type"] == "WAIVER":
                 rows[x["id"]] = x
-    canc = {x.get("relatedTransactionId") for x in rows.values() if x.get("executionType") == "CANCEL"}
+    canc = {x.get("relatedTransactionId") for x in rows.values() if x.get("executionType") in ("CANCEL", "PROCESS")}
     return [x for x in rows.values() if x["status"] == "PENDING" and x.get("executionType") == "EXECUTE"
             and x["id"] not in canc]
 
