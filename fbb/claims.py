@@ -246,7 +246,10 @@ def cmd_submit(a) -> int:
     if dt.datetime.fromisoformat(plan["process"]) <= dt.datetime.now(ET):
         print("that process has already run -- re-plan")
         return 2
-    lg = espn.league(SEASON, LEAGUE, ["mTeam"])
+    lg = espn.league(SEASON, LEAGUE, ["mTeam", "mStatus"])
+    # ESPN accepts transactions only in the CURRENT scoring period (409 otherwise); plan["period"] is the
+    # process day, which is the next period when submitting the evening before.
+    current = lg["status"]["latestScoringPeriod"]
     me = next(t for t in lg["teams"] if espn.my_swid() in (t.get("owners") or []))
     live = live_pending(me["id"], plan["period"])
     if live and not a.replace:
@@ -261,11 +264,13 @@ def cmd_submit(a) -> int:
         if only and i not in only:
             continue
         for add in [c["add"]] + [p for p, _ in c.get("alternates", [])]:
-            st, body = espn.submit_claim(SEASON, LEAGUE, me["id"], plan["period"], add, c["drop"],
+            st, body = espn.submit_claim(SEASON, LEAGUE, me["id"], current, add, c["drop"],
                                          plan["drop_slots"].get(str(c["drop"])) if c["drop"] else None, c["bid"])
             results.append({"claim": i, "add": add, "status": st, "body": body[:300]})
             print(f"  claim {i}: add {add} -> HTTP {st}")
-    con.execute("UPDATE claim_plan SET submitted_at=?, submit_result=? WHERE id=?", (db.now(), json.dumps(results), a.plan_id))
+    ok = any(r["status"] == 200 for r in results)
+    con.execute("UPDATE claim_plan SET submitted_at=?, submit_result=? WHERE id=?",
+                (db.now() if ok else None, json.dumps(results), a.plan_id))
     con.commit()
     return 0 if all(r["status"] == 200 for r in results) else 1
 
