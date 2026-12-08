@@ -38,5 +38,18 @@ class AutoBlockers(unittest.TestCase):
         self.assertEqual(auto_blockers(Claim(add=1, drop=2, bid=0, gain=5), r, {**LV, "auto_drop_max_owned": 60.0}), [])
 
 
+class EspnSecondOpinion(unittest.TestCase):
+    def test_espn_rates_the_drop_higher_is_held(self):   # plan #8: Joe for Porter Jr. (ESPN 13.6 vs 23.0)
+        r = {1: Player(1, "Isaiah Joe", [0], ros=19.0, owned=10, espn_ros=13.6),
+             2: Player(2, "Kevin Porter Jr.", [0], ros=17.2, owned=33, espn_ros=23.0)}
+        why = auto_blockers(Claim(add=1, drop=2, bid=0, gain=22), r, LV)
+        self.assertTrue(any("ESPN" in w for w in why))
+
+    def test_espn_value_protects_an_underrated_man(self):
+        from fbb.streaming import _core
+        ps = [Player(i, f"p{i}", [0], ros=20.0 - i) for i in range(10)] + [Player(99, "back from injury", [0], ros=5.0, espn_ros=25.0)]
+        self.assertIn(99, _core(ps, 9))
+
+
 if __name__ == "__main__":
     unittest.main()

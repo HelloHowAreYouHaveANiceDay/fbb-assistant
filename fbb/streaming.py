@@ -38,6 +38,7 @@ class Player:
     injury: str | None = None                    # ESPN injuryStatus (OUT, DAY_TO_DAY, ...)
     on_ir: bool = False
     owned: float = 0.0                           # ESPN % rostered across leagues (demand proxy)
+    espn_ros: float = 0.0                        # ESPN's season projection, pts/game (second opinion; 0 = none)
 
 
 # Tunables, named after the planner levers (design PR #3, fbb/levers.py -- not imported: it isn't on main).
@@ -238,9 +239,9 @@ def ir_moves(active: list[Player], ir: list[Player], levers: dict | None = None)
             act.remove(q); irl.append(q); act.append(p)
             moves += [Move("to_ir", q.pid, "swap for returning IR man"), Move("from_ir", p.pid, "no longer IR-eligible")]
             continue
-        cands = sorted([q for q in act + [p] if q.droppable and q.pid not in core], key=lambda q: q.ros)
+        cands = sorted([q for q in act + [p] if q.droppable and q.pid not in core], key=lambda q: asset(q))
         if not cands:
-            cands = sorted([q for q in act + [p] if q.droppable], key=lambda q: q.ros)
+            cands = sorted([q for q in act + [p] if q.droppable], key=lambda q: asset(q))
         d = cands[0]
         if d is p:
             moves.append(Move("drop", p.pid, "returning IR man is the weakest asset"))
@@ -275,8 +276,14 @@ def ir_locked(ir: list[Player]) -> bool:
 
 
 # ---------------------------------------------------------------- claims
+def asset(p: Player) -> float:
+    """Value used to PROTECT a man from drops: the higher of our model and ESPN's projection, so a man our
+    box-score model under-rates (few games this season, just back from injury) stays protected."""
+    return max(p.ros, p.espn_ros)
+
+
 def _core(players: list[Player], n: int) -> set:
-    return {p.pid for p in sorted(players, key=lambda p: -p.ros)[:n]}
+    return {p.pid for p in sorted(players, key=lambda p: -asset(p))[:n]}
 
 
 def window_value(active: list[Player], window: list[str], matchup_days: set, gp_so_far: int, cap: int | None) -> float:
@@ -366,6 +373,8 @@ def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> l
         why.append(f"{y.name} is {y.injury} -- injured men get a human look")
     if x is not None and y.ros > x.ros + lv["auto_max_ros_downgrade"]:
         why.append(f"{y.name} projects {y.ros:.1f}/g vs {x.name} {x.ros:.1f}/g rest of season")
+    if x is not None and y.espn_ros > x.espn_ros + lv["auto_max_ros_downgrade"]:
+        why.append(f"ESPN projects {y.name} {y.espn_ros:.1f}/g vs {x.name} {x.espn_ros:.1f}/g")
     if x is not None and x.ros < 0.01:
         why.append(f"{x.name} has no rest-of-season projection")
     return why

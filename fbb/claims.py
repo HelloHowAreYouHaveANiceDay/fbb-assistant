@@ -62,6 +62,14 @@ def team_games(sched: dict) -> dict:
     return out
 
 
+def espn_projection(p: dict) -> float:
+    """ESPN's season projection per game (statSourceId 1, split 0); 0.0 if ESPN has none."""
+    for st in p.get("stats") or []:
+        if st.get("seasonId") == SEASON and st.get("statSourceId") == 1 and st.get("statSplitTypeId") == 0:
+            return float(st.get("appliedAverage") or 0.0)
+    return 0.0
+
+
 def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> dict:
     """Inputs for the next claim process, or (today_mode) for today through the end of the current matchup."""
     now = now or dt.datetime.now(ET)
@@ -146,7 +154,8 @@ def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> di
         return streaming.Player(pid=p["id"], name=p["fullName"], elig=p.get("eligibleSlots") or [], ros=ros,
                                 values=vals, games14=sum(1 for d in after if d in sched_t),
                                 droppable=bool(p.get("droppable", True)), injury=inj, on_ir=on_ir,
-                                owned=float((p.get("ownership") or {}).get("percentOwned") or 0.0))
+                                owned=float((p.get("ownership") or {}).get("percentOwned") or 0.0),
+                                espn_ros=espn_projection(p))
 
     active, ir, slots = [], [], {}
     for e in me["roster"]["entries"]:
