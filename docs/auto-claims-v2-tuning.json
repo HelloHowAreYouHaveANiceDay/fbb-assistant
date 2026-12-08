@@ -1,0 +1,91 @@
+{
+  "season": 2025,
+  "baseline_S_regrets": 3,
+  "rows": [
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 7,
+        "auto_drop_max_owned": 40.0
+      },
+      "points": 13428.0,
+      "regrets": 0,
+      "adds": 18,
+      "drops": 16,
+      "qualifies": true
+    },
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 7,
+        "auto_drop_max_owned": 100.0
+      },
+      "points": 14296.0,
+      "regrets": 0,
+      "adds": 62,
+      "drops": 60,
+      "qualifies": true
+    },
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 9,
+        "auto_drop_max_owned": 40.0
+      },
+      "points": 13428.0,
+      "regrets": 0,
+      "adds": 18,
+      "drops": 16,
+      "qualifies": true
+    },
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 9,
+        "auto_drop_max_owned": 100.0
+      },
+      "points": 14225.0,
+      "regrets": 0,
+      "adds": 63,
+      "drops": 61,
+      "qualifies": true
+    },
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 11,
+        "auto_drop_max_owned": 40.0
+      },
+      "points": 13003.5,
+      "regrets": 0,
+      "adds": 11,
+      "drops": 9,
+      "qualifies": true
+    },
+    {
+      "params": {
+        "protect_top_n": 9,
+        "min_gain": 4.0,
+        "auto_protect_top_n": 11,
+        "auto_drop_max_owned": 100.0
+      },
+      "points": 14366.0,
+      "regrets": 0,
+      "adds": 49,
+      "drops": 47,
+      "qualifies": true
+    }
+  ],
+  "qualified_candidate_found": true,
+  "chosen": {
+    "protect_top_n": 9,
+    "min_gain": 4.0,
+    "auto_protect_top_n": 11,
+    "auto_drop_max_owned": 100.0
+  }
+}

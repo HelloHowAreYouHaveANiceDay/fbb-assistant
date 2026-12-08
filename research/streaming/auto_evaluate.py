@@ -12,7 +12,7 @@ import sim
 from evaluate import boot, summary, totals
 
 OUT = Path(__file__).resolve().parent / 'out'
-PARAMS = {'protect_top_n': 9, 'min_gain': 4.0}
+PARAMS = {'protect_top_n': 9, 'min_gain': 4.0, 'auto_drop_max_owned': 40.0}
 LAST = {2027: 5}  # freeze: cached daily truth ends during matchup 6
 
 
