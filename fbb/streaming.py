@@ -37,6 +37,7 @@ class Player:
     droppable: bool = True                       # False for ESPN undroppables
     injury: str | None = None                    # ESPN injuryStatus (OUT, DAY_TO_DAY, ...)
     on_ir: bool = False
+    owned: float = 0.0                           # ESPN % rostered across leagues (demand proxy)
 
 
 # Tunables, named after the planner levers (design PR #3, fbb/levers.py -- not imported: it isn't on main).
@@ -53,6 +54,8 @@ DEFAULT_LEVERS = {
     "readd_cooldown_days": 2,    # don't re-claim a man we dropped within N days (ESPN waiver = 48 h)
     "faab_mode": "min",          # "min": always bid the league minimum ($0 in 2027)
     "min_bid": 0,
+    "auto_drop_max_owned": 40.0,  # auto-submit never drops a man rostered in more than this % of ESPN leagues
+    "auto_max_ros_downgrade": 0.0,  # ...nor one projecting more pts/game (rest of season) than the add
     "cap_planning": True,        # value windows / plan lineups with the games-cap DP
     "cap_safety_games": 0,       # plan as if the cap were this many games lower
     "p_play_healthy": 1.0,       # availability multipliers by ESPN/NBA status for TODAY's value
@@ -345,6 +348,27 @@ def recommend_claims(active: list[Player], ir: list[Player], pool: list[Player],
         taken.add(x.pid)
         roster = [p for p in roster if y is None or p.pid != y.pid] + [x]
     return claims
+
+
+def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> list[str]:
+    """Why this claim must NOT be auto-submitted (empty list = safe). roster: pid -> Player (ours + pool).
+    Guards the failure libo named: dropping a strong man who is briefly out or idle, whom another team
+    claims the moment he clears waivers."""
+    lv = levers_of(levers)
+    why = []
+    y = roster.get(claim.drop) if claim.drop else None
+    x = roster.get(claim.add)
+    if y is None:
+        return why if claim.drop is None else ["drop not on our roster"]
+    if y.owned > lv["auto_drop_max_owned"]:
+        why.append(f"{y.name} is {y.owned:.0f}% rostered across ESPN (> {lv['auto_drop_max_owned']}%)")
+    if (y.injury or "ACTIVE") not in ("ACTIVE", "NORMAL", ""):
+        why.append(f"{y.name} is {y.injury} -- injured men get a human look")
+    if x is not None and y.ros > x.ros + lv["auto_max_ros_downgrade"]:
+        why.append(f"{y.name} projects {y.ros:.1f}/g vs {x.name} {x.ros:.1f}/g rest of season")
+    if x is not None and x.ros < 0.01:
+        why.append(f"{x.name} has no rest-of-season projection")
+    return why
 
 
 def recommend(active: list[Player], ir: list[Player], pool: list[Player], window: list[str], matchup_days,

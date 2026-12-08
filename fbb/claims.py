@@ -23,6 +23,7 @@ from .project_v1 import build_state, is_stale, load_model, project_v1
 ET = ZoneInfo("America/New_York")
 PROCESS_DOW = (1, 4, 6)          # Tue, Fri, Sun
 POOL_N = 150
+ROS_DAYS = 14
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS claim_plan (id INTEGER PRIMARY KEY, created_at TEXT, process_date TEXT,
   levers_hash TEXT, levers TEXT, plan TEXT, submitted_at TEXT, submit_result TEXT)"""
@@ -115,6 +116,9 @@ def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> di
         raise RuntimeError("v1 unavailable (no model or box scores stale) -- refusing to plan claims on v0")
 
     after = [(dt.date.fromisoformat(window[-1]) + dt.timedelta(days=i)).isoformat() for i in range(1, 15)]
+    # ROS asset value comes from a FIXED 14-day horizon, never from the claim window: a star with no game
+    # in a 2-day window (or one sitting OUT) must keep his value, or he falls out of the protected core.
+    ros_days = [(proc_day + dt.timedelta(days=i)).isoformat() for i in range(ROS_DAYS)]
 
     def player(p: dict, on_ir=False) -> streaming.Player:
         tid, inj = p.get("proTeamId"), p.get("injuryStatus")
@@ -132,10 +136,17 @@ def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> di
             st = inj if (first or inj in streaming.IR_ELIGIBLE) else "ACTIVE"
             first = False
             vals[d] = base * streaming.availability(st, lv)
-        ros = sum(healthy) / len(healthy) if healthy else 0.0
+        ros_vals = []
+        for d in ros_days:
+            if d in sched_t:
+                opp, home = sched_t[d]
+                r = project_v1(builder, model, p["id"], tid, opp, home, d, True, None)
+                ros_vals.append(r[0] if r else 0.0)
+        ros = sum(ros_vals) / len(ros_vals) if ros_vals else (sum(healthy) / len(healthy) if healthy else 0.0)
         return streaming.Player(pid=p["id"], name=p["fullName"], elig=p.get("eligibleSlots") or [], ros=ros,
                                 values=vals, games14=sum(1 for d in after if d in sched_t),
-                                droppable=bool(p.get("droppable", True)), injury=inj, on_ir=on_ir)
+                                droppable=bool(p.get("droppable", True)), injury=inj, on_ir=on_ir,
+                                owned=float((p.get("ownership") or {}).get("percentOwned") or 0.0))
 
     active, ir, slots = [], [], {}
     for e in me["roster"]["entries"]:
@@ -167,7 +178,34 @@ def cmd_recommend(a) -> int:
     if not rec["claims"] and not rec["ir_moves"] and a.quiet:
         return 0
     when = x["proc"].strftime("%a %b %d 12 PM ET")
-    print(f"Barchskitball claim plan #{pid} for the {when} waiver process (RECOMMEND ONLY -- reply to confirm).")
+    by_pid = {p.pid: p for p in x["active"] + x["ir"] + x["pool"]}
+    paused = (db.DB_PATH.parent / "PAUSE").exists()
+    auto = lv["auto_claims"] == "on" and not paused
+    # which lines are safe to file without libo (streaming.auto_blockers); backups that fail the guard are dropped
+    safe, held = [], {}
+    for i, c in enumerate(rec["claims"], 1):
+        why = streaming.auto_blockers(c, by_pid, lv)
+        if why:
+            held[i] = why
+            continue
+        if len(safe) >= lv["max_drops_per_day"]:
+            held[i] = [f"over the {lv['max_drops_per_day']}-drop daily ceiling"]
+            continue
+        c.alternates = [(p, g) for p, g in c.alternates
+                        if not streaming.auto_blockers(streaming.Claim(add=p, drop=c.drop, bid=c.bid, gain=g), by_pid, lv)]
+        safe.append(i)
+    filed = None
+    if auto and safe:
+        live = live_pending(x["team_id"], x["period"])
+        if live:
+            held.update({i: [f"{len(live)} claim(s) already pending -- not stacking"] for i in safe})
+            safe = []
+        else:
+            con.execute("UPDATE claim_plan SET plan=? WHERE id=?", (json.dumps({**plan, "claims": [c.__dict__ for c in rec["claims"]]}), pid))
+            con.commit()
+            filed = file_claims(con, pid, set(safe), x["team_id"])
+    mode = "AUTO" if auto else ("PAUSED -- recommend only" if paused and lv["auto_claims"] == "on" else "RECOMMEND ONLY -- reply to confirm")
+    print(f"Barchskitball claim plan #{pid} for the {when} waiver process ({mode}).")
     print(f"  matchup {x['matchup']}: games {x['gp']}/{x['cap']}, adds used {x['adds_used']}/7, FAAB ${x['faab_left']} left; "
           f"window {x['window'][0]} .. {x['window'][-1]}")
     for m in rec["ir_moves"]:
@@ -177,8 +215,49 @@ def cmd_recommend(a) -> int:
     for i, c in enumerate(rec["claims"], 1):
         alts = ", ".join(f"{names.get(p, p)} ({g:+.1f})" for p, g in c.alternates) or "none"
         drop = names.get(c.drop, c.drop) if c.drop else "nobody (open spot)"
-        print(f"  {i}. ADD {names.get(c.add, c.add)}  DROP {drop}  bid ${c.bid}  (+{c.gain:.1f} projected pts)  backups: {alts}")
+        if auto and filed is not None and i in safe:
+            tag = "FILED" if all(r["status"] == 200 for r in filed if r["claim"] == i) else "FILE FAILED"
+        elif auto:
+            tag = "NEEDS YOUR OK"
+        else:
+            tag = ""
+        print(f"  {i}. {tag + ' ' if tag else ''}ADD {names.get(c.add, c.add)}  DROP {drop}  bid ${c.bid}  "
+              f"(+{c.gain:.1f} projected pts)  backups: {alts}")
+        for w in held.get(i, []):
+            print(f"       held: {w}")
+    if auto and filed:
+        print(f"  Filed {len(filed)} claim(s). Reply 'cancel #{pid}' before 9 AM PT to pull them.")
+    if auto and held:
+        print(f"  Reply 'approve #{pid} " + ",".join(str(i) for i in held) + "' to file the held line(s).")
     return 0
+
+
+def file_claims(con, plan_id: int, only: set | None, team_id: int) -> list[dict]:
+    plan = json.loads(con.execute("SELECT plan FROM claim_plan WHERE id=?", (plan_id,)).fetchone()[0])
+    results = []
+    for i, c in enumerate(plan["claims"], 1):
+        if only and i not in only:
+            continue
+        for add in [c["add"]] + [p for p, _ in c.get("alternates", [])]:
+            st, body = espn.submit_claim(SEASON, LEAGUE, team_id, plan["period"], add, c["drop"],
+                                         plan["drop_slots"].get(str(c["drop"])) if c["drop"] else None, c["bid"])
+            results.append({"claim": i, "add": add, "status": st, "body": body[:300]})
+    con.execute("UPDATE claim_plan SET submitted_at=?, submit_result=? WHERE id=?", (db.now(), json.dumps(results), plan_id))
+    con.commit()
+    return results
+
+
+def cmd_cancel(a) -> int:
+    lg = espn.league(SEASON, LEAGUE, ["mTeam"])
+    me = next(t for t in lg["teams"] if espn.my_swid() in (t.get("owners") or []))
+    live = live_pending(me["id"], lg["scoringPeriodId"])
+    bad = 0
+    for x in live:
+        st, _ = espn.cancel_claim(SEASON, LEAGUE, me["id"], lg["scoringPeriodId"], x)
+        bad += st != 200
+    left = live_pending(me["id"], lg["scoringPeriodId"])
+    print(f"cancelled {len(live) - bad} of {len(live)} pending claim(s); {len(left)} still pending")
+    return 0 if not left else 1
 
 
 def cmd_cap_shadow(a) -> int:
@@ -240,7 +319,7 @@ def cmd_submit(a) -> int:
     if not row:
         print(f"no plan #{a.plan_id}")
         return 2
-    if row[1]:
+    if row[1] and not a.only:
         print(f"plan #{a.plan_id} already submitted at {row[1]}")
         return 2
     plan = json.loads(row[0])
@@ -250,24 +329,16 @@ def cmd_submit(a) -> int:
     lg = espn.league(SEASON, LEAGUE, ["mTeam"])
     me = next(t for t in lg["teams"] if espn.my_swid() in (t.get("owners") or []))
     live = live_pending(me["id"], plan["period"])
-    if live and not a.replace:
+    if live and not a.replace and not (row[1] and a.only):   # topping up a plan we already partly filed is fine
         print(f"{len(live)} claim(s) of ours are already pending -- refusing to stack. Re-run with --replace to cancel them first.")
         return 2
     for x in live:
         st, body = espn.cancel_claim(SEASON, LEAGUE, me["id"], plan["period"], x)
         print(f"  cancel {x['id'][:8]} -> HTTP {st}")
     only = {int(i) for i in a.only.split(",")} if a.only else None
-    results = []
-    for i, c in enumerate(plan["claims"], 1):
-        if only and i not in only:
-            continue
-        for add in [c["add"]] + [p for p, _ in c.get("alternates", [])]:
-            st, body = espn.submit_claim(SEASON, LEAGUE, me["id"], plan["period"], add, c["drop"],
-                                         plan["drop_slots"].get(str(c["drop"])) if c["drop"] else None, c["bid"])
-            results.append({"claim": i, "add": add, "status": st, "body": body[:300]})
-            print(f"  claim {i}: add {add} -> HTTP {st}")
-    con.execute("UPDATE claim_plan SET submitted_at=?, submit_result=? WHERE id=?", (db.now(), json.dumps(results), a.plan_id))
-    con.commit()
+    results = file_claims(con, a.plan_id, only, me["id"])
+    for r in results:
+        print(f"  claim {r['claim']}: add {r['add']} -> HTTP {r['status']}")
     return 0 if all(r["status"] == 200 for r in results) else 1
 
 
@@ -282,9 +353,11 @@ def main(argv=None) -> int:
     s.add_argument("plan_id", type=int)
     s.add_argument("--only")
     s.add_argument("--replace", action="store_true", help="cancel our other pending claims first")
+    sub.add_parser("cancel", help="cancel ALL our pending waiver claims")
     a = ap.parse_args(argv)
     try:
-        return {"recommend": cmd_recommend, "submit": cmd_submit, "cap-shadow": cmd_cap_shadow}[a.cmd](a)
+        return {"recommend": cmd_recommend, "submit": cmd_submit, "cap-shadow": cmd_cap_shadow,
+                "cancel": cmd_cancel}[a.cmd](a)
     except espn.NotLoggedIn as e:
         print(f"fbb claims: {e}")
         return 3
