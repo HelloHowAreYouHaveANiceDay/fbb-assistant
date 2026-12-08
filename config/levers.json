@@ -4,5 +4,5 @@
   "p_play_questionable": 0.5,
   "p_play_doubtful": 0.021,
   "p_play_dtd": 0.55,
-  "auto_claims": "on"
+  "auto_claims": "recommend"
 }
