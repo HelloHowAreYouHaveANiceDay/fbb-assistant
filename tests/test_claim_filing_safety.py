@@ -1,5 +1,7 @@
 """No network: every ESPN read and write is mocked; SQLite is in memory."""
 import argparse
+import contextlib
+import io
 import datetime as dt
 import json
 import pathlib
@@ -19,6 +21,10 @@ class Clock(dt.datetime):
 
 class FilingSafety(unittest.TestCase):
     def setUp(self):
+        self.output = io.StringIO()
+        output_guard = contextlib.redirect_stdout(self.output)
+        output_guard.__enter__()
+        self.addCleanup(output_guard.__exit__, None, None, None)
         self.tmp = tempfile.TemporaryDirectory()
         self.con = sqlite3.connect(':memory:')
         self.con.execute(c.SCHEMA)
@@ -125,6 +131,22 @@ class FilingSafety(unittest.TestCase):
     def test_fresh_guard_blocks_injured_drop(self):
         self.fresh['active'][0].injury = 'OUT'
         with self.assertRaisesRegex(RuntimeError,'guard'): c.file_claims(self.con,1,{1},1,auto=True)
+
+    def test_fresh_g2_protected_rank_blocks_file(self):
+        self.fresh['lv']['auto_protect_top_n'] = 2
+        with self.assertRaisesRegex(RuntimeError, 'guard'):
+            c.file_claims(self.con, 1, {1}, 1, auto=True)
+        self.submit.assert_not_called()
+
+    def test_auto_allows_healthy_noncore_ros_downgrade_with_exact_mock_readback(self):
+        self.fresh['lv']['auto_protect_top_n'] = 0
+        self.fresh['active'][0].ros = 25
+        self.fresh['active'][0].espn_ros = 28
+        self.fresh['pool'][0].espn_ros = 20
+        self.pending.side_effect = [[], [self.pending_row()]]
+        result = c.file_claims(self.con, 1, {1}, 1, auto=True)
+        self.assertTrue(result[0]['verified'])
+        self.assertEqual(self.submit.call_count, 1)
 
     def test_no_forced_ir_drops(self):
         self.plan['ir_moves'] = [{'kind':'drop','pid':2}]

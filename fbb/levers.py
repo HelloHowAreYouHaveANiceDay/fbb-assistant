@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import pathlib
 from dataclasses import dataclass
 
@@ -64,8 +65,8 @@ LEVERS: dict[str, Lever] = {
     "auto_ir": Lever(True, S, choices=(True, False), help="send IR swaps/parks (never drops)"),
     "auto_claims": Lever("recommend", S, choices=("off", "recommend", "on"), help="claims: post plan only, or submit"),
     "max_drops_per_day": Lever(2, S, 0, 4, help="hard ceiling on drops per day"),
-    "auto_drop_max_owned": Lever(40.0, S, 0.0, 100.0, help="auto-submit never drops a man rostered in > this % of ESPN leagues"),
-    "auto_max_ros_downgrade": Lever(0.0, S, 0.0, 10.0, help="auto-submit never drops a man projecting > add's ROS pts/game + this"),
+    "auto_protect_top_n": Lever(11, S, 0, 14, help="G2: never automatically drop top N of our active+IR roster by max(model ROS, ESPN ROS); 2025-tuned"),
+    "auto_drop_max_owned": Lever(100.0, S, 0.0, 100.0, help="G2: hold drops rostered above this ESPN percentage; 100 disables ownership veto (2025 proxy-tuned)"),
 }
 
 
@@ -81,6 +82,10 @@ def _check(name: str, v):
         return v
     if isinstance(lv.default, bool) or not isinstance(v, (int, float)) or isinstance(v, bool):
         raise LeverError(f"{name}={v!r}: expected a number")
+    if not math.isfinite(v):
+        raise LeverError(f"{name}={v}: expected a finite number")
+    if name == "auto_protect_top_n" and not float(v).is_integer():
+        raise LeverError(f"{name}={v}: expected an integer roster count")
     if (lv.lo is not None and v < lv.lo) or (lv.hi is not None and v > lv.hi):
         raise LeverError(f"{name}={v} outside [{lv.lo}, {lv.hi}]")
     return type(lv.default)(v) if isinstance(lv.default, int) and float(v).is_integer() else v

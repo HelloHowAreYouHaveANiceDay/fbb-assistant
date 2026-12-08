@@ -57,8 +57,8 @@ DEFAULT_LEVERS = {
     "readd_cooldown_days": 2,    # don't re-claim a man we dropped within N days (ESPN waiver = 48 h)
     "faab_mode": "min",          # "min": always bid the league minimum ($0 in 2027)
     "min_bid": 0,
-    "auto_drop_max_owned": 40.0,  # auto-submit never drops a man rostered in more than this % of ESPN leagues
-    "auto_max_ros_downgrade": 0.0,  # ...nor one projecting more pts/game (rest of season) than the add
+    "auto_protect_top_n": 11,     # G2 automatic filter; tuned on 2025 only (independent of recommendation core)
+    "auto_drop_max_owned": 100.0,  # auto-submit never drops a man rostered in more than this % of ESPN leagues
     "cap_planning": True,        # value windows / plan lineups with the games-cap DP
     "cap_safety_games": 0,       # plan as if the cap were this many games lower
     "p_play_healthy": 1.0,       # availability multipliers by ESPN/NBA status for TODAY's value
@@ -359,7 +359,7 @@ def recommend_claims(active: list[Player], ir: list[Player], pool: list[Player],
     return claims
 
 
-def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> list[str]:
+def legacy_auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> list[str]:
     """Why this claim must NOT be auto-submitted (empty list = safe). roster: pid -> Player (ours + pool).
     Guards the failure libo named: dropping a strong man who is briefly out or idle, whom another team
     claims the moment he clears waivers."""
@@ -379,12 +379,47 @@ def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> l
         why.append(f"{y.name} is {y.owned:.0f}% rostered across ESPN (> {lv['auto_drop_max_owned']}%)")
     if (y.injury or "ACTIVE") not in ("ACTIVE", "NORMAL", ""):
         why.append(f"{y.name} is {y.injury} -- injured men get a human look")
-    if x is not None and y.ros > x.ros + lv["auto_max_ros_downgrade"]:
+    if x is not None and y.ros > x.ros + lv.get("auto_max_ros_downgrade", 0.0):
         why.append(f"{y.name} projects {y.ros:.1f}/g vs {x.name} {x.ros:.1f}/g rest of season")
-    if x is not None and y.espn_ros > x.espn_ros + lv["auto_max_ros_downgrade"]:
+    if x is not None and y.espn_ros > x.espn_ros + lv.get("auto_max_ros_downgrade", 0.0):
         why.append(f"ESPN projects {y.name} {y.espn_ros:.1f}/g vs {x.name} {x.espn_ros:.1f}/g")
     if x is not None and x.ros < 0.01:
         why.append(f"{x.name} has no rest-of-season projection")
+    return why
+
+
+def auto_blockers(claim: Claim, roster: dict, levers: dict | None = None,
+                  *, our_players: list[Player] | None = None) -> list[str]:
+    """G2 bad-drop filter. Explicit OUR roster is required, never rank the FA pool.
+
+    No ROS downgrade rule: streaming can exchange a slightly stronger bench asset
+    for games. Top-N, ownership, health and fail-closed input checks protect drops.
+    """
+    lv = levers_of(levers)
+    why = []
+    x = roster.get(claim.add)
+    if x is None or not all(math.isfinite(v) for v in (x.ros, x.espn_ros)) or x.ros < 0.01:
+        why.append("add missing a valid rest-of-season projection")
+    if claim.drop is None:
+        return why
+    if our_players is None:
+        return why + ["our roster missing for protected-rank check"]
+    ours = {p.pid: p for p in our_players}
+    y = ours.get(claim.drop)
+    if y is None:
+        return why + ["drop not on our roster"]
+    if not y.droppable:
+        why.append("drop is undroppable")
+    if not all(math.isfinite(v) for v in (y.ros, y.owned, y.espn_ros)) or not 0 <= y.owned <= 100:
+        why.append("drop has missing/non-finite safety data")
+    if any(not all(math.isfinite(v) for v in (p.ros, p.espn_ros)) for p in our_players):
+        why.append("our roster has missing/non-finite asset data")
+    elif y.pid in _core(our_players, lv["auto_protect_top_n"]):
+        why.append(f"{y.name} is protected top {lv['auto_protect_top_n']} by asset")
+    if y.owned > lv["auto_drop_max_owned"]:
+        why.append(f"{y.name} is {y.owned:.0f}% rostered across ESPN (> {lv['auto_drop_max_owned']}%)")
+    if (y.injury or "ACTIVE") not in ("ACTIVE", "NORMAL", ""):
+        why.append(f"{y.name} is {y.injury} -- injured men get a human look")
     return why
 
 

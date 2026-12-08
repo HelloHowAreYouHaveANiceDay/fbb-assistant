@@ -158,8 +158,8 @@ def games_in(C: Ctx, team, start: dt.date, n: int) -> int:
 
 def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | None = None) -> dict:
     S = C.S
-    streams = policy in ("S", "SC", "G", "Gcap", "H")
-    guarded = policy in ("G", "Gcap")
+    streams = policy in ("S", "SC", "G", "Gcap", "G2", "H")
+    guarded = policy in ("G", "Gcap", "G2")
     process_number = 0
     cap_lineup = policy in ("BC", "SC")
     params = st.levers_of(levers)
@@ -260,10 +260,11 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                         break
                     c = claims.pop(0)
                     by_pid = {p.pid: p for p in A + I + pool}
-                    why = st.auto_blockers(c, by_pid, params)
+                    guard = (lambda c: st.legacy_auto_blockers(c, by_pid, params)) if policy in ("G", "Gcap") or params.get("legacy_diagnostics") else (lambda c: st.auto_blockers(c, by_pid, params, our_players=A + I))
+                    why = guard(c)
                     if guarded and c.drop is not None and c.drop not in {p.pid for p in A}:
                         why.append("depends on unfiled prior line")
-                    if guarded and auto_lines >= 2:
+                    if guarded and auto_lines >= params.get("max_drops_per_day", 2):
                         break
                     if guarded and why:
                         log.append({"date": D, "add": c.add, "drop": c.drop, "status": "HELD", "reasons": why})
@@ -272,7 +273,7 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                         auto_lines += 1
                     if guarded and c.add in C.real_adds.get(D, ()):
                         backups = [pid for pid, gain in c.alternates if pid not in C.real_adds.get(D, ())
-                                   and not st.auto_blockers(st.Claim(pid, c.drop, c.bid, gain), by_pid, params)]
+                                   and not guard(st.Claim(pid, c.drop, c.bid, gain))]
                         if backups:
                             c.add = backups[0]
                     if c.add in C.real_adds.get(D, ()):

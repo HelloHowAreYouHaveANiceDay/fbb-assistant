@@ -1,6 +1,6 @@
 import unittest
 
-from fbb.streaming import Claim, Player, auto_blockers
+from fbb.streaming import Claim, Player, legacy_auto_blockers as auto_blockers
 
 LV = {"auto_drop_max_owned": 40.0, "auto_max_ros_downgrade": 0.0}
 
