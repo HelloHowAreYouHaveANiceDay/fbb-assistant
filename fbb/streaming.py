@@ -15,6 +15,8 @@ League rules encoded here (verified in docs/streaming.md):
 from __future__ import annotations
 
 import math
+
+import math
 from dataclasses import dataclass, field
 
 START_SLOTS = (0, 1, 2, 3, 4, 5, 7, 9)
@@ -344,7 +346,7 @@ def recommend_claims(active: list[Player], ir: list[Player], pool: list[Player],
         if not scored:
             break
         # ties (common: the drop candidates are all bench men) -> drop the weakest asset, add the best one
-        scored.sort(key=lambda t: (-round(t[0], 6), t[2].ros if t[2] is not None else -1.0, -t[1].ros))
+        scored.sort(key=lambda t: (-round(t[0], 6), asset(t[2]) if t[2] is not None else -1.0, -t[1].ros))
         gain, x, y = scored[0]
         if gain <= lv["min_gain"]:
             break
@@ -365,8 +367,14 @@ def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> l
     why = []
     y = roster.get(claim.drop) if claim.drop else None
     x = roster.get(claim.add)
+    if x is None or not math.isfinite(x.ros) or x.ros < 0.01:
+        why.append("add missing a valid rest-of-season projection")
     if y is None:
-        return why if claim.drop is None else ["drop not on our roster"]
+        return why if claim.drop is None else why + ["drop not on our roster"]
+    if not y.droppable:
+        why.append("drop is undroppable")
+    if not all(math.isfinite(v) for v in (y.ros, y.owned, y.espn_ros)):
+        why.append("drop has missing/non-finite safety data")
     if y.owned > lv["auto_drop_max_owned"]:
         why.append(f"{y.name} is {y.owned:.0f}% rostered across ESPN (> {lv['auto_drop_max_owned']}%)")
     if (y.injury or "ACTIVE") not in ("ACTIVE", "NORMAL", ""):
