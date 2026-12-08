@@ -75,6 +75,19 @@ class Ctx:
         for v in self._played.values():
             v.sort()
 
+    def proxy_owned(self, date):
+        if not hasattr(self, "_ownership"):
+            self._ownership = {}
+        if date not in self._ownership:
+            sums, counts = defaultdict(float), defaultdict(int)
+            for (pid, d), fp in self.S.fp.items():
+                if d < date:
+                    sums[pid] += fp
+                    counts[pid] += 1
+            ranked = sorted(counts, key=lambda pid: (-sums[pid] / counts[pid], pid))
+            self._ownership[date] = set(ranked[:int(len(ranked) * 0.4)])
+        return self._ownership[date]
+
     def n_played(self, pid: int, date: str) -> int:
         import bisect
         return bisect.bisect_left(self._played.get(pid, []), date)
@@ -131,7 +144,8 @@ def make_player(C: Ctx, pid: int, D: str, days: list[str], report_date: str, tod
             v = 0.0
         out[d] = v
     return st.Player(pid=pid, name=C.S.names.get(pid, str(pid)), elig=elig, ros=rate if rate is not None else 0.0,
-                     values=out, injury="OUT" if status == "Out" else None,
+                     values=out, injury="OUT" if status == "Out" else (status if status not in (None, "Available") else None),
+                     owned=100.0 if pid in C.proxy_owned(D) else 0.0, espn_ros=rate or 0.0,
                      droppable=pid in C.prev_players or n_played >= PROTECT_NEW_GAMES)
 
 
@@ -144,10 +158,12 @@ def games_in(C: Ctx, team, start: dt.date, n: int) -> int:
 
 def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | None = None) -> dict:
     S = C.S
-    streams = policy in ("S", "SC")
+    streams = policy in ("S", "SC", "G", "Gcap", "H")
+    guarded = policy in ("G", "Gcap")
+    process_number = 0
     cap_lineup = policy in ("BC", "SC")
     params = st.levers_of(levers)
-    params["cap_planning"] = policy == "SC"
+    params["cap_planning"] = policy in ("SC", "Gcap")
     active, ir = list(C.draft), []
     our_drops: dict[int, int] = {}
     res = {mp: {"pts": 0.0, "gp": 0, "adds": 0, "failed": 0, "forced_drops": 0, "ir_locked_processes": 0}
@@ -175,6 +191,11 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
         else:
             # ---- noon process ----
             if streams and Dd.weekday() in PROCESS_WEEKDAYS and (season_add_cap is None or season_adds < season_add_cap):
+                process_number += 1
+                if policy == "H" and process_number % 2 == 0:
+                    continue_process = True
+                else:
+                    continue_process = False
                 rep = (Dd - dt.timedelta(days=1)).isoformat()
                 t_noon = noon_ms(D)
                 tip = S.first_tip.get(D)
@@ -188,15 +209,26 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                 A = [p for p in map(mk, active) if p]
                 I = [p for p in map(mk, ir) if p]
                 mv = st.ir_moves(A, I, params)
+                if guarded and any(m.kind == "drop" for m in mv):
+                    mv = []
                 A, I, dropped = st.apply_ir_moves(A, I, mv)
                 for pid in dropped:
                     our_drops[pid] = t_noon
                     r["forced_drops"] += 1
+                    log.append({"date": D, "drop": pid, "drop_name": S.names.get(pid),
+                                "add": None, "add_name": "IR housekeeping (no waiver add)",
+                                "status": "FORCED_IR_DROP", "roster": [p.pid for p in A + I]})
                 others = C.R.at(t_noon)
                 taken = set().union(*[v for k, v in others.items() if k != OUR_TEAM]) if others else set()
                 mine = {p.pid for p in A + I}
                 excluded: set = set()
+                if st.ir_locked(I):
+                    r["ir_locked_processes"] += 1
+                queue = None
+                auto_lines = 0
                 for _ in range(12):
+                    if continue_process:
+                        break
                     if r["adds"] >= st.MATCHUP_ADD_LIMIT or (season_add_cap is not None and season_adds >= season_add_cap):
                         break
                     pool = []
@@ -216,11 +248,33 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                     for p in A:
                         p.games14 = games_in(C, (C.P.get(D, {}).get(p.pid) or (0, 0, None))[2], after, 14)
                     gp_so_far = r["gp"]
-                    claims = st.recommend_claims(A, I, pool, window, mdates, gp_so_far, cap,
-                                                 st.MATCHUP_ADD_LIMIT - r["adds"], params, max_claims=1)
+                    if guarded:
+                        if queue is None:
+                            queue = st.recommend_claims(A, I, pool, window, mdates, gp_so_far, cap,
+                                                       st.MATCHUP_ADD_LIMIT - r["adds"], params)
+                        claims = queue
+                    else:
+                        claims = st.recommend_claims(A, I, pool, window, mdates, gp_so_far, cap,
+                                                     st.MATCHUP_ADD_LIMIT - r["adds"], params, max_claims=1)
                     if not claims:
                         break
-                    c = claims[0]
+                    c = claims.pop(0)
+                    by_pid = {p.pid: p for p in A + I + pool}
+                    why = st.auto_blockers(c, by_pid, params)
+                    if guarded and c.drop is not None and c.drop not in {p.pid for p in A}:
+                        why.append("depends on unfiled prior line")
+                    if guarded and auto_lines >= 2:
+                        break
+                    if guarded and why:
+                        log.append({"date": D, "add": c.add, "drop": c.drop, "status": "HELD", "reasons": why})
+                        continue
+                    if guarded:
+                        auto_lines += 1
+                    if guarded and c.add in C.real_adds.get(D, ()):
+                        backups = [pid for pid, gain in c.alternates if pid not in C.real_adds.get(D, ())
+                                   and not st.auto_blockers(st.Claim(pid, c.drop, c.bid, gain), by_pid, params)]
+                        if backups:
+                            c.add = backups[0]
                     if c.add in C.real_adds.get(D, ()):
                         r["failed"] += 1
                         excluded.add(c.add)
@@ -235,17 +289,23 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                     r["adds"] += 1
                     season_adds += 1
                     log.append({"date": D, "add": c.add, "add_name": x.name, "drop": c.drop,
-                                "drop_name": S.names.get(c.drop), "status": "EXECUTED", "gain": c.gain})
+                                "drop_name": S.names.get(c.drop), "status": "EXECUTED", "gain": c.gain,
+                                "blockers": why, "roster": [p.pid for p in A + I]})
                 active, ir = [p.pid for p in A], [p.pid for p in I]
             # ---- daily IR management with today's 5PM report ----
             if policy != "B":
                 A = [p for p in (make_player(C, pid, D, [D], D, True) for pid in active) if p]
                 I = [p for p in (make_player(C, pid, D, [D], D, True) for pid in ir) if p]
                 mv = st.ir_moves(A, I, params)
+                if guarded and any(m.kind == "drop" for m in mv):
+                    mv = []
                 A, I, dropped = st.apply_ir_moves(A, I, mv)
                 for pid in dropped:
                     our_drops[pid] = noon_ms(D)
                     r["forced_drops"] += 1
+                    log.append({"date": D, "drop": pid, "drop_name": S.names.get(pid),
+                                "add": None, "add_name": "IR housekeeping (no waiver add)",
+                                "status": "FORCED_IR_DROP", "roster": [p.pid for p in A + I]})
                 active, ir = [p.pid for p in A], [p.pid for p in I]
         # ---- lineup ----
         if r["gp"] >= cap:

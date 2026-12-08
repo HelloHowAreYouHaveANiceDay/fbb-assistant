@@ -64,6 +64,8 @@ LEVERS: dict[str, Lever] = {
     "auto_ir": Lever(True, S, choices=(True, False), help="send IR swaps/parks (never drops)"),
     "auto_claims": Lever("recommend", S, choices=("off", "recommend", "on"), help="claims: post plan only, or submit"),
     "max_drops_per_day": Lever(2, S, 0, 4, help="hard ceiling on drops per day"),
+    "auto_drop_max_owned": Lever(40.0, S, 0.0, 100.0, help="auto-submit never drops a man rostered in > this % of ESPN leagues"),
+    "auto_max_ros_downgrade": Lever(0.0, S, 0.0, 10.0, help="auto-submit never drops a man projecting > add's ROS pts/game + this"),
 }
 
 

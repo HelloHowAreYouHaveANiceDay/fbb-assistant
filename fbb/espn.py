@@ -116,6 +116,8 @@ def submit_claim(season: int, league_id: int, team_id: int, scoring_period: int,
                  drop_player: int | None, drop_slot: int | None, bid: int) -> tuple[int, str]:
     """A FAAB waiver claim: WAIVER/EXECUTE with ADD (+ optional DROP), the shape this league records for
     our own pending claims. Processed by ESPN at the next Tue/Fri/Sun 12 PM ET run."""
+    if int(bid) != bid or bid < 0 or scoring_period < 1 or add_player == drop_player:
+        raise ValueError("invalid claim bid, period, or identical add/drop")
     items = [{"playerId": int(add_player), "type": "ADD", "fromTeamId": 0, "toTeamId": int(team_id),
               "fromLineupSlotId": -1, "toLineupSlotId": -1}]
     if drop_player:
@@ -129,6 +131,10 @@ def submit_claim(season: int, league_id: int, team_id: int, scoring_period: int,
 
 def cancel_claim(season: int, league_id: int, team_id: int, scoring_period: int, claim: dict) -> tuple[int, str]:
     """Cancel one of OUR pending WAIVER claims: same items, executionType CANCEL, relatedTransactionId."""
+    if claim.get("teamId") != team_id or claim.get("type") != "WAIVER":
+        raise ValueError("cancel requires our own WAIVER transaction")
+    if any(i.get("type") not in ("ADD", "DROP") for i in claim.get("items", [])):
+        raise ValueError("unexpected waiver transaction items")
     items = [{"playerId": int(i["playerId"]), "type": i["type"], "fromTeamId": int(i.get("fromTeamId", 0)),
               "toTeamId": int(i.get("toTeamId", 0)), "fromLineupSlotId": -1, "toLineupSlotId": -1}
              for i in claim["items"]]
