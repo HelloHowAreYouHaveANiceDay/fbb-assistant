@@ -59,7 +59,7 @@ def v1_context(games: dict, now_ms: int):
     if model is None:
         return None, None, date
     try:
-        con = sqlite3.connect(f"file:{db.DB_PATH}?mode=ro", uri=True, timeout=120)
+        con = db.connect_ro()
         builder, last = build_state(con, date)
     except sqlite3.Error:
         return None, None, date

@@ -39,6 +39,20 @@ def connect(path: pathlib.Path | str = DB_PATH) -> sqlite3.Connection:
     return con
 
 
+def connect_ro(path: pathlib.Path | str = DB_PATH) -> sqlite3.Connection:
+    """Read-only access that survives WAL housekeeping. A `mode=ro` URI open fails with 'unable to open database
+    file' when the last writer just closed and removed -wal/-shm, so fall back to a normal connection that
+    refuses writes."""
+    try:
+        con = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=120)
+        con.execute("SELECT 1 FROM sqlite_master LIMIT 1")
+        return con
+    except sqlite3.OperationalError:
+        con = sqlite3.connect(path, timeout=120)
+        con.execute("PRAGMA query_only=1")
+        return con
+
+
 def snapshot(con, kind: str, payload, season=None, league_id=None, scoring_period=None) -> int:
     cur = con.execute("INSERT INTO raw_snapshot(fetched_at,kind,season,league_id,scoring_period,payload) VALUES (?,?,?,?,?,?)",
                       (now(), kind, season, league_id, scoring_period, json.dumps(payload, separators=(",", ":"))))

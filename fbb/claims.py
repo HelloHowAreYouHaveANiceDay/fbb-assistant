@@ -119,7 +119,7 @@ def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> di
     fa = [p for p in fa if not p.get("waiverProcessDate") or p["waiverProcessDate"] <= proc_ms + 60_000]
 
     model = load_model()
-    con = sqlite3.connect(f"file:{db.DB_PATH}?mode=ro", uri=True, timeout=120)
+    con = db.connect_ro()
     builder, last = build_state(con, now.date().isoformat())
     if model is None or is_stale(last, now.date().isoformat()):
         raise RuntimeError("v1 unavailable (no model or box scores stale) -- refusing to plan claims on v0")
