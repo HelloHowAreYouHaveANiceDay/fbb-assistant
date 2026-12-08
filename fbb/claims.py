@@ -173,6 +173,64 @@ def build_inputs(now: dt.datetime | None = None, today_mode: bool = False) -> di
             "pool": pool, "slots": slots, "team_id": me["id"], "period": by_date.get(proc_day.isoformat())}
 
 
+def auto_shadow(x: dict, rec: dict, con, paused: bool) -> list[dict]:
+    """Read-only G2 decisions at planning time, not a promise of noon execution.
+
+    Same filter is used by auto recommendation and rechecked by filing preflight.
+    Shadow never changes the human recommendation or calls an ESPN write.
+    """
+    lv = x["lv"]
+    ours = x["active"] + x["ir"]
+    by_pid = {p.pid: p for p in ours + x["pool"]}
+    common = []
+    if paused:
+        common.append("PAUSE exists")
+    if rec["ir_moves"] or rec["dropped"] or streaming.ir_locked(x["ir"]):
+        common.append("clear the proposed/live IR moves manually and re-plan before filing")
+    now = dt.datetime.now(ET)
+    if x["proc"] <= now or x["proc"].date() != now.date():
+        common.append("file only on process day before noon; re-plan")
+    if x.get("first_tip") and now >= x["first_tip"]:
+        common.append("NBA games already started today")
+    if rec["claims"]:
+        try:
+            pending = live_pending(x["team_id"], x["period"])
+            if pending:
+                common.append(f"{len(pending)} claim(s) already pending -- not stacking")
+        except Exception:
+            common.append("pending claims unavailable -- cannot verify filing safety")
+    used = set()
+    for plan_id, raw in con.execute("SELECT id,submit_result FROM claim_plan WHERE substr(process_date,1,10)=?",
+                                    (x["proc"].date().isoformat(),)):
+        attempts = json.loads(raw or "[]")
+        if any(not r.get("verified") for r in attempts):
+            common.append("unresolved earlier filing outcome -- reconcile ESPN manually")
+        used.update((plan_id, r["claim"]) for r in attempts)
+    accepted, open_adds, bids, rows = 0, 0, 0, []
+    for i, claim in enumerate(rec["claims"], 1):
+        why = streaming.auto_blockers(claim, by_pid, lv, our_players=ours) + common
+        if len(used) + accepted >= lv["max_drops_per_day"]:
+            why.append(f"over the {lv['max_drops_per_day']}-line daily attempted ceiling")
+        if accepted >= streaming.MATCHUP_ADD_LIMIT - x["adds_used"]:
+            why.append("matchup acquisition allowance exhausted")
+        if bids + claim.bid > x["faab_left"]:
+            why.append("FAAB budget exhausted")
+        if claim.drop is not None and claim.drop not in {p.pid for p in x["active"]}:
+            why.append("drop not on active roster / depends on unfiled prior line")
+        if claim.drop is None and len(x["active"]) + open_adds >= streaming.ACTIVE_LIMIT:
+            why.append("no open active roster spot")
+        eligible = [(p, g) for p, g in claim.alternates
+                    if not streaming.auto_blockers(streaming.Claim(p, claim.drop, claim.bid, g), by_pid, lv,
+                                                   our_players=ours)]
+        if not why:
+            accepted += 1
+            open_adds += int(claim.drop is None)
+            bids += claim.bid
+        rows.append({"claim": i, "guard": "G2", "decision": "HOLD" if why else "FILE",
+                     "reasons": why, "eligible_alternates": eligible})
+    return rows
+
+
 def cmd_recommend(a) -> int:
     x = build_inputs()
     lv = x["lv"]
@@ -185,6 +243,9 @@ def cmd_recommend(a) -> int:
             "claims": [c.__dict__ for c in rec["claims"]], "drop_slots": {str(k): v for k, v in x["slots"].items()}}
     con = db.connect()
     con.execute(SCHEMA)
+    paused = (db.DB_PATH.parent / "PAUSE").exists()
+    shadow = auto_shadow(x, rec, con, paused)
+    plan["auto_shadow"] = shadow
     cur = con.execute("INSERT INTO claim_plan(created_at,process_date,levers_hash,levers,plan) VALUES (?,?,?,?,?)",
                       (db.now(), x["proc"].isoformat(), levers.snapshot_hash(lv), json.dumps(lv), json.dumps(plan)))
     con.commit()
@@ -192,24 +253,13 @@ def cmd_recommend(a) -> int:
     if not rec["claims"] and not rec["ir_moves"] and a.quiet:
         return 0
     when = x["proc"].strftime("%a %b %d 12 PM ET")
-    by_pid = {p.pid: p for p in x["active"] + x["ir"] + x["pool"]}
-    paused = (db.DB_PATH.parent / "PAUSE").exists()
     auto = lv["auto_claims"] == "on" and not paused
-    # which lines are safe to file without libo (streaming.auto_blockers); backups that fail the guard are dropped
-    safe, held = [], {}
-    for i, c in enumerate(rec["claims"], 1):
-        why = streaming.auto_blockers(c, by_pid, lv)
-        if rec["ir_moves"] or rec["dropped"]:
-            why.append("clear the proposed IR moves manually and re-plan before filing")
-        if why:
-            held[i] = why
-            continue
-        if len(safe) >= lv["max_drops_per_day"]:
-            held[i] = [f"over the {lv['max_drops_per_day']}-drop daily ceiling"]
-            continue
-        c.alternates = [(p, g) for p, g in c.alternates
-                        if not streaming.auto_blockers(streaming.Claim(add=p, drop=c.drop, bid=c.bid, gain=g), by_pid, lv)]
-        safe.append(i)
+    safe = [row["claim"] for row in shadow if row["decision"] == "FILE"]
+    held = {row["claim"]: row["reasons"] for row in shadow if row["decision"] == "HOLD"}
+    if auto:
+        for row in shadow:
+            if row["claim"] in safe:
+                rec["claims"][row["claim"] - 1].alternates = row["eligible_alternates"]
     filed = None
     filing_error = None
     if auto and safe:
@@ -244,7 +294,8 @@ def cmd_recommend(a) -> int:
         elif auto:
             tag = "NEEDS YOUR OK"
         else:
-            tag = ""
+            row = shadow[i - 1]
+            tag = "[auto would FILE]" if row["decision"] == "FILE" else "[auto would HOLD: " + "; ".join(row["reasons"]) + "]"
         print(f"  {i}. {tag + ' ' if tag else ''}ADD {names.get(c.add, c.add)}  DROP {drop}  bid ${c.bid}  "
               f"(+{c.gain:.1f} projected pts)  backups: {alts}")
         for w in held.get(i, []):
@@ -330,7 +381,8 @@ def file_claims(con, plan_id: int, only: set | None, team_id: int, auto=False) -
         for add in [c["add"]] + [p for p, _ in c.get("alternates", [])]:
             if add not in pool_ids:
                 raise RuntimeError("add no longer available -- re-plan")
-            if auto and streaming.auto_blockers(streaming.Claim(add, c["drop"], c["bid"], c["gain"]), by_pid, lv):
+            if auto and streaming.auto_blockers(streaming.Claim(add, c["drop"], c["bid"], c["gain"]), by_pid, lv,
+                                                our_players=fresh["active"] + fresh["ir"]):
                 raise RuntimeError("fresh safety guard failed -- re-plan")
             if (db.DB_PATH.parent / "PAUSE").exists() or dt.datetime.now(ET) >= process:
                 raise RuntimeError("paused or process deadline reached")

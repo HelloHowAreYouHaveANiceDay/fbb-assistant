@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import pathlib
 from dataclasses import dataclass
 
@@ -81,6 +82,10 @@ def _check(name: str, v):
         return v
     if isinstance(lv.default, bool) or not isinstance(v, (int, float)) or isinstance(v, bool):
         raise LeverError(f"{name}={v!r}: expected a number")
+    if not math.isfinite(v):
+        raise LeverError(f"{name}={v}: expected a finite number")
+    if name == "auto_protect_top_n" and not float(v).is_integer():
+        raise LeverError(f"{name}={v}: expected an integer roster count")
     if (lv.lo is not None and v < lv.lo) or (lv.hi is not None and v > lv.hi):
         raise LeverError(f"{name}={v} outside [{lv.lo}, {lv.hi}]")
     return type(lv.default)(v) if isinstance(lv.default, int) and float(v).is_integer() else v

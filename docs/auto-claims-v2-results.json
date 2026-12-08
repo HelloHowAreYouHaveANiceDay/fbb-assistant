@@ -1,0 +1,4018 @@
+{
+  "prereg": "bd7d3bf",
+  "reused_tests": true,
+  "params": {
+    "protect_top_n": 9,
+    "min_gain": 4.0,
+    "auto_protect_top_n": 11,
+    "auto_drop_max_owned": 100.0
+  },
+  "last_matchup": {
+    "2027": 5
+  },
+  "audit": [
+    {
+      "kind": "hist_players",
+      "season": 2025,
+      "snapshots": 1,
+      "fetched_from": "2026-11-23T22:09:57-0800",
+      "fetched_to": "2026-11-23T22:09:57-0800",
+      "players": 600,
+      "with_ownership": 0,
+      "with_projection": 433
+    },
+    {
+      "kind": "hist_players",
+      "season": 2026,
+      "snapshots": 1,
+      "fetched_from": "2026-11-23T22:10:03-0800",
+      "fetched_to": "2026-11-23T22:10:03-0800",
+      "players": 600,
+      "with_ownership": 0,
+      "with_projection": 394
+    },
+    {
+      "kind": "players_top",
+      "season": 2027,
+      "snapshots": 16,
+      "fetched_from": "2026-11-23T22:06:29-0800",
+      "fetched_to": "2026-12-08T06:15:55-0800",
+      "players": 500,
+      "with_ownership": 500,
+      "with_projection": 348
+    }
+  ],
+  "seasons": {
+    "2025": {
+      "B": {
+        "total": 12985.5,
+        "diff_total": 0.0,
+        "diff_per_matchup": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 0,
+        "adds": 0,
+        "adds_per_matchup": 0.0,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 2,
+        "record": "11-9",
+        "per_matchup": {
+          "1": 482.0,
+          "2": 686.0,
+          "3": 812.5,
+          "4": 682.0,
+          "5": 859.5,
+          "6": 745.5,
+          "7": 676.0,
+          "8": 421.5,
+          "9": 453.0,
+          "10": 749.0,
+          "11": 739.5,
+          "12": 611.0,
+          "13": 721.5,
+          "14": 622.5,
+          "15": 708.0,
+          "16": 676.0,
+          "17": 808.5,
+          "18": 605.0,
+          "19": 508.5,
+          "20": 418.0
+        },
+        "gp": {
+          "1": 24,
+          "2": 31,
+          "3": 34,
+          "4": 29,
+          "5": 33,
+          "6": 28,
+          "7": 31,
+          "8": 19,
+          "9": 19,
+          "10": 31,
+          "11": 27,
+          "12": 26,
+          "13": 31,
+          "14": 28,
+          "15": 29,
+          "16": 26,
+          "17": 37,
+          "18": 27,
+          "19": 22,
+          "20": 21
+        },
+        "historical_roster_removals": 10,
+        "historical_adds": 10
+      },
+      "S": {
+        "total": 14132.0,
+        "diff_total": 1146.5,
+        "diff_per_matchup": 57.3,
+        "ci95": [
+          19.9,
+          94.7
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 13,
+        "adds": 120,
+        "adds_per_matchup": 6.0,
+        "failed_contested": 9,
+        "forced_drops": 12,
+        "ir_locked_processes": 0,
+        "record": "13-7",
+        "per_matchup": {
+          "1": 566.5,
+          "2": 675.5,
+          "3": 659.0,
+          "4": 875.0,
+          "5": 849.0,
+          "6": 742.5,
+          "7": 814.5,
+          "8": 412.0,
+          "9": 624.5,
+          "10": 705.0,
+          "11": 903.0,
+          "12": 722.0,
+          "13": 817.0,
+          "14": 685.5,
+          "15": 764.0,
+          "16": 796.0,
+          "17": 942.0,
+          "18": 634.5,
+          "19": 587.0,
+          "20": 357.5
+        },
+        "gp": {
+          "1": 29,
+          "2": 30,
+          "3": 30,
+          "4": 34,
+          "5": 31,
+          "6": 28,
+          "7": 34,
+          "8": 18,
+          "9": 23,
+          "10": 30,
+          "11": 35,
+          "12": 33,
+          "13": 35,
+          "14": 31,
+          "15": 28,
+          "16": 28,
+          "17": 41,
+          "18": 30,
+          "19": 24,
+          "20": 18
+        }
+      },
+      "G": {
+        "total": 13983.0,
+        "diff_total": 997.5,
+        "diff_per_matchup": 49.9,
+        "ci95": [
+          3.6,
+          96.8
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 13,
+        "adds": 13,
+        "adds_per_matchup": 0.65,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 10,
+        "record": "11-9",
+        "per_matchup": {
+          "1": 561.5,
+          "2": 744.5,
+          "3": 640.5,
+          "4": 886.0,
+          "5": 743.5,
+          "6": 802.5,
+          "7": 803.5,
+          "8": 388.0,
+          "9": 518.5,
+          "10": 718.0,
+          "11": 807.0,
+          "12": 554.5,
+          "13": 764.0,
+          "14": 760.0,
+          "15": 643.5,
+          "16": 764.5,
+          "17": 989.5,
+          "18": 831.5,
+          "19": 677.0,
+          "20": 385.0
+        },
+        "gp": {
+          "1": 27,
+          "2": 33,
+          "3": 27,
+          "4": 33,
+          "5": 29,
+          "6": 32,
+          "7": 35,
+          "8": 19,
+          "9": 22,
+          "10": 30,
+          "11": 35,
+          "12": 29,
+          "13": 29,
+          "14": 29,
+          "15": 32,
+          "16": 34,
+          "17": 42,
+          "18": 31,
+          "19": 26,
+          "20": 17
+        }
+      },
+      "G2": {
+        "total": 14366.0,
+        "diff_total": 1380.5,
+        "diff_per_matchup": 69.0,
+        "ci95": [
+          32.6,
+          106.5
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 14,
+        "adds": 49,
+        "adds_per_matchup": 2.45,
+        "failed_contested": 1,
+        "forced_drops": 0,
+        "ir_locked_processes": 11,
+        "record": "13-7",
+        "per_matchup": {
+          "1": 572.5,
+          "2": 660.5,
+          "3": 727.5,
+          "4": 930.5,
+          "5": 807.0,
+          "6": 743.0,
+          "7": 852.0,
+          "8": 435.0,
+          "9": 553.5,
+          "10": 800.5,
+          "11": 882.0,
+          "12": 605.0,
+          "13": 773.0,
+          "14": 722.5,
+          "15": 696.5,
+          "16": 793.0,
+          "17": 909.5,
+          "18": 781.0,
+          "19": 652.0,
+          "20": 469.5
+        },
+        "gp": {
+          "1": 28,
+          "2": 33,
+          "3": 29,
+          "4": 36,
+          "5": 32,
+          "6": 28,
+          "7": 35,
+          "8": 19,
+          "9": 22,
+          "10": 33,
+          "11": 36,
+          "12": 30,
+          "13": 34,
+          "14": 32,
+          "15": 31,
+          "16": 33,
+          "17": 43,
+          "18": 33,
+          "19": 26,
+          "20": 23
+        }
+      },
+      "H": {
+        "total": 14604.0,
+        "diff_total": 1618.5,
+        "diff_per_matchup": 80.9,
+        "ci95": [
+          21.1,
+          139.1
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 13,
+        "adds": 78,
+        "adds_per_matchup": 3.9,
+        "failed_contested": 6,
+        "forced_drops": 9,
+        "ir_locked_processes": 0,
+        "record": "15-5",
+        "per_matchup": {
+          "1": 531.5,
+          "2": 672.0,
+          "3": 683.0,
+          "4": 879.0,
+          "5": 660.5,
+          "6": 734.5,
+          "7": 809.5,
+          "8": 374.5,
+          "9": 620.0,
+          "10": 696.5,
+          "11": 685.0,
+          "12": 716.5,
+          "13": 860.5,
+          "14": 801.0,
+          "15": 858.0,
+          "16": 919.5,
+          "17": 1074.0,
+          "18": 758.0,
+          "19": 804.5,
+          "20": 466.0
+        },
+        "gp": {
+          "1": 30,
+          "2": 30,
+          "3": 28,
+          "4": 35,
+          "5": 26,
+          "6": 29,
+          "7": 33,
+          "8": 16,
+          "9": 23,
+          "10": 29,
+          "11": 29,
+          "12": 32,
+          "13": 33,
+          "14": 32,
+          "15": 33,
+          "16": 33,
+          "17": 42,
+          "18": 32,
+          "19": 29,
+          "20": 23
+        }
+      },
+      "diagnostics": {
+        "S": {
+          "drops": 118,
+          "claim_drops": 106,
+          "forced_ir_drops": 12,
+          "already_other_owned": 9,
+          "newly_other_owned96h": 5,
+          "reclaimed96h": 5,
+          "regret14": 2,
+          "regret28": 3,
+          "top9_regret": 4,
+          "ownership_censored": 5,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 60,
+          "worst": [
+            {
+              "date": "2024-11-01",
+              "add": 3213,
+              "add_name": "Al Horford",
+              "drop": 3138196,
+              "drop_name": "Cameron Johnson",
+              "status": "EXECUTED",
+              "gain": 19.8,
+              "blockers": [
+                "Cameron Johnson is protected top 11 by asset"
+              ],
+              "roster": [
+                3135046,
+                4701230,
+                1966,
+                4593803,
+                3593,
+                4278076,
+                4249,
+                2528426,
+                3934672,
+                4066372,
+                2991350,
+                3213,
+                3059318,
+                2990992
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                18
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 154.5,
+                  "gp": 7,
+                  "ppg": 22.071,
+                  "censored": false
+                },
+                "add": {
+                  "total": 109.5,
+                  "gp": 6,
+                  "ppg": 18.25,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 350.5,
+                  "gp": 14,
+                  "ppg": 25.036,
+                  "censored": false
+                },
+                "add": {
+                  "total": 184.5,
+                  "gp": 9,
+                  "ppg": 20.5,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 3.821
+            },
+            {
+              "date": "2024-11-12",
+              "add": 4914336,
+              "add_name": "Shaedon Sharpe",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 11.48,
+              "blockers": [],
+              "roster": [
+                3135046,
+                4701230,
+                1966,
+                4593803,
+                3593,
+                4249,
+                3934672,
+                3213,
+                4845374,
+                4278078,
+                4433218,
+                4914336,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                14
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 163.5,
+                  "gp": 7,
+                  "ppg": 23.357,
+                  "censored": false
+                },
+                "add": {
+                  "total": 148.5,
+                  "gp": 7,
+                  "ppg": 21.214,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 225.5,
+                  "gp": 11,
+                  "ppg": 20.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 241.0,
+                  "gp": 13,
+                  "ppg": 18.538,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.143
+            },
+            {
+              "date": "2025-01-10",
+              "add": 3133603,
+              "add_name": "Kelly Oubre Jr.",
+              "drop": 4431736,
+              "drop_name": "Toumani Camara",
+              "status": "EXECUTED",
+              "gain": 5.69,
+              "blockers": [],
+              "roster": [
+                4593803,
+                3593,
+                4249,
+                3934672,
+                5061589,
+                4701230,
+                3468,
+                1966,
+                4431684,
+                3135046,
+                4277813,
+                3133603,
+                4433218,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                9
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 109.0,
+                  "gp": 6,
+                  "ppg": 18.167,
+                  "censored": false
+                },
+                "add": {
+                  "total": 139.5,
+                  "gp": 7,
+                  "ppg": 19.929,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 292.5,
+                  "gp": 14,
+                  "ppg": 20.893,
+                  "censored": false
+                },
+                "add": {
+                  "total": 350.0,
+                  "gp": 15,
+                  "ppg": 23.333,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -1.762
+            },
+            {
+              "date": "2025-03-11",
+              "add": 5174563,
+              "add_name": "Kyshawn George",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 11.84,
+              "blockers": [
+                "Zach Edey is protected top 11 by asset",
+                "Zach Edey is Questionable -- injured men get a human look"
+              ],
+              "roster": [
+                3593,
+                4249,
+                3934672,
+                1966,
+                4593803,
+                4279318,
+                5105623,
+                4592401,
+                3133603,
+                2489663,
+                2991139,
+                5174563,
+                4701230,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 87.5,
+                  "gp": 6,
+                  "ppg": 14.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 135.0,
+                  "gp": 7,
+                  "ppg": 19.286,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 253.5,
+                  "gp": 13,
+                  "ppg": 19.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 135.0,
+                  "gp": 7,
+                  "ppg": 19.286,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -4.703
+            }
+          ],
+          "regret_claim_drops": 3,
+          "regrets": [
+            {
+              "date": "2024-11-01",
+              "add": 3213,
+              "add_name": "Al Horford",
+              "drop": 3138196,
+              "drop_name": "Cameron Johnson",
+              "status": "EXECUTED",
+              "gain": 19.8,
+              "blockers": [
+                "Cameron Johnson is protected top 11 by asset"
+              ],
+              "roster": [
+                3135046,
+                4701230,
+                1966,
+                4593803,
+                3593,
+                4278076,
+                4249,
+                2528426,
+                3934672,
+                4066372,
+                2991350,
+                3213,
+                3059318,
+                2990992
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                18
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 154.5,
+                  "gp": 7,
+                  "ppg": 22.071,
+                  "censored": false
+                },
+                "add": {
+                  "total": 109.5,
+                  "gp": 6,
+                  "ppg": 18.25,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 350.5,
+                  "gp": 14,
+                  "ppg": 25.036,
+                  "censored": false
+                },
+                "add": {
+                  "total": 184.5,
+                  "gp": 9,
+                  "ppg": 20.5,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 3.821
+            },
+            {
+              "date": "2024-11-12",
+              "add": 4914336,
+              "add_name": "Shaedon Sharpe",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 11.48,
+              "blockers": [],
+              "roster": [
+                3135046,
+                4701230,
+                1966,
+                4593803,
+                3593,
+                4249,
+                3934672,
+                3213,
+                4845374,
+                4278078,
+                4433218,
+                4914336,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                14
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 163.5,
+                  "gp": 7,
+                  "ppg": 23.357,
+                  "censored": false
+                },
+                "add": {
+                  "total": 148.5,
+                  "gp": 7,
+                  "ppg": 21.214,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 225.5,
+                  "gp": 11,
+                  "ppg": 20.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 241.0,
+                  "gp": 13,
+                  "ppg": 18.538,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.143
+            },
+            {
+              "date": "2025-03-11",
+              "add": 5174563,
+              "add_name": "Kyshawn George",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 11.84,
+              "blockers": [
+                "Zach Edey is protected top 11 by asset",
+                "Zach Edey is Questionable -- injured men get a human look"
+              ],
+              "roster": [
+                3593,
+                4249,
+                3934672,
+                1966,
+                4593803,
+                4279318,
+                5105623,
+                4592401,
+                3133603,
+                2489663,
+                2991139,
+                5174563,
+                4701230,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 87.5,
+                  "gp": 6,
+                  "ppg": 14.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 135.0,
+                  "gp": 7,
+                  "ppg": 19.286,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 253.5,
+                  "gp": 13,
+                  "ppg": 19.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 135.0,
+                  "gp": 7,
+                  "ppg": 19.286,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -4.703
+            }
+          ],
+          "false_holds_g2": 32,
+          "held_s_swaps": 52,
+          "regret_union_including_top9_and_forced": 4
+        },
+        "G": {
+          "drops": 11,
+          "claim_drops": 11,
+          "forced_ir_drops": 0,
+          "already_other_owned": 0,
+          "newly_other_owned96h": 0,
+          "reclaimed96h": 0,
+          "regret14": 0,
+          "regret28": 0,
+          "top9_regret": 0,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 7,
+          "worst": [],
+          "regret_claim_drops": 0,
+          "regrets": [],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 0
+        },
+        "G2": {
+          "drops": 47,
+          "claim_drops": 47,
+          "forced_ir_drops": 0,
+          "already_other_owned": 7,
+          "newly_other_owned96h": 0,
+          "reclaimed96h": 0,
+          "regret14": 0,
+          "regret28": 0,
+          "top9_regret": 0,
+          "ownership_censored": 2,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 27,
+          "worst": [],
+          "regret_claim_drops": 0,
+          "regrets": [],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 0
+        },
+        "H": {
+          "drops": 76,
+          "claim_drops": 67,
+          "forced_ir_drops": 9,
+          "already_other_owned": 6,
+          "newly_other_owned96h": 2,
+          "reclaimed96h": 2,
+          "regret14": 2,
+          "regret28": 2,
+          "top9_regret": 2,
+          "ownership_censored": 3,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 36,
+          "worst": [
+            {
+              "date": "2024-12-22",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 5160992,
+              "drop_name": "Alex Sarr",
+              "status": "EXECUTED",
+              "gain": 7.16,
+              "blockers": [
+                "Alex Sarr is protected top 11 by asset"
+              ],
+              "roster": [
+                3135046,
+                4593803,
+                3593,
+                4249,
+                3934672,
+                4278078,
+                3468,
+                4701230,
+                3133603,
+                1966,
+                4594327,
+                3155526,
+                4066218,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 107.5,
+                  "gp": 5,
+                  "ppg": 21.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 75.0,
+                  "gp": 4,
+                  "ppg": 18.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 241.0,
+                  "gp": 12,
+                  "ppg": 20.083,
+                  "censored": false
+                },
+                "add": {
+                  "total": 168.0,
+                  "gp": 11,
+                  "ppg": 15.273,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.75
+            },
+            {
+              "date": "2025-01-28",
+              "add": 4065778,
+              "add_name": "Max Strus",
+              "drop": 4683678,
+              "drop_name": "Scoot Henderson",
+              "status": "EXECUTED",
+              "gain": 6.58,
+              "blockers": [],
+              "roster": [
+                3593,
+                4249,
+                3934672,
+                1966,
+                4278078,
+                3133603,
+                3468,
+                4431680,
+                4593803,
+                4431671,
+                3059319,
+                4065778,
+                3059318,
+                4701230
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                14
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 169.5,
+                  "gp": 8,
+                  "ppg": 21.188,
+                  "censored": false
+                },
+                "add": {
+                  "total": 112.0,
+                  "gp": 6,
+                  "ppg": 18.667,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 222.5,
+                  "gp": 11,
+                  "ppg": 20.227,
+                  "censored": false
+                },
+                "add": {
+                  "total": 176.0,
+                  "gp": 10,
+                  "ppg": 17.6,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.521
+            }
+          ],
+          "regret_claim_drops": 2,
+          "regrets": [
+            {
+              "date": "2024-12-22",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 5160992,
+              "drop_name": "Alex Sarr",
+              "status": "EXECUTED",
+              "gain": 7.16,
+              "blockers": [
+                "Alex Sarr is protected top 11 by asset"
+              ],
+              "roster": [
+                3135046,
+                4593803,
+                3593,
+                4249,
+                3934672,
+                4278078,
+                3468,
+                4701230,
+                3133603,
+                1966,
+                4594327,
+                3155526,
+                4066218,
+                3059318
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 107.5,
+                  "gp": 5,
+                  "ppg": 21.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 75.0,
+                  "gp": 4,
+                  "ppg": 18.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 241.0,
+                  "gp": 12,
+                  "ppg": 20.083,
+                  "censored": false
+                },
+                "add": {
+                  "total": 168.0,
+                  "gp": 11,
+                  "ppg": 15.273,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.75
+            },
+            {
+              "date": "2025-01-28",
+              "add": 4065778,
+              "add_name": "Max Strus",
+              "drop": 4683678,
+              "drop_name": "Scoot Henderson",
+              "status": "EXECUTED",
+              "gain": 6.58,
+              "blockers": [],
+              "roster": [
+                3593,
+                4249,
+                3934672,
+                1966,
+                4278078,
+                3133603,
+                3468,
+                4431680,
+                4593803,
+                4431671,
+                3059319,
+                4065778,
+                3059318,
+                4701230
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                14
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 169.5,
+                  "gp": 8,
+                  "ppg": 21.188,
+                  "censored": false
+                },
+                "add": {
+                  "total": 112.0,
+                  "gp": 6,
+                  "ppg": 18.667,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 222.5,
+                  "gp": 11,
+                  "ppg": 20.227,
+                  "censored": false
+                },
+                "add": {
+                  "total": 176.0,
+                  "gp": 10,
+                  "ppg": 17.6,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.521
+            }
+          ],
+          "false_holds_g2": 20,
+          "held_s_swaps": 36,
+          "regret_union_including_top9_and_forced": 2
+        }
+      },
+      "contrasts": {
+        "G2-B": {
+          "n": 20,
+          "mean": 69.03,
+          "ci95": [
+            32.6,
+            106.5
+          ]
+        },
+        "G2-S": {
+          "n": 20,
+          "mean": 11.7,
+          "ci95": [
+            -16.9,
+            39.5
+          ]
+        },
+        "G2-H": {
+          "n": 20,
+          "mean": -11.9,
+          "ci95": [
+            -57.1,
+            31.7
+          ]
+        }
+      },
+      "coverage": {
+        "last_roster_date": "2025-03-16",
+        "last_scheduled_date": "2025-04-13",
+        "last_box_date": "2025-04-13"
+      }
+    },
+    "2026": {
+      "B": {
+        "total": 15150.5,
+        "diff_total": 0.0,
+        "diff_per_matchup": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 0,
+        "adds": 0,
+        "adds_per_matchup": 0.0,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 1,
+        "record": "11-9",
+        "per_matchup": {
+          "1": 735.5,
+          "2": 780.5,
+          "3": 828.5,
+          "4": 898.0,
+          "5": 778.5,
+          "6": 551.0,
+          "7": 945.5,
+          "8": 309.0,
+          "9": 692.5,
+          "10": 865.0,
+          "11": 718.5,
+          "12": 809.5,
+          "13": 718.5,
+          "14": 723.0,
+          "15": 819.5,
+          "16": 646.5,
+          "17": 998.0,
+          "18": 791.5,
+          "19": 786.0,
+          "20": 755.5
+        },
+        "gp": {
+          "1": 29,
+          "2": 31,
+          "3": 30,
+          "4": 32,
+          "5": 31,
+          "6": 24,
+          "7": 31,
+          "8": 15,
+          "9": 24,
+          "10": 29,
+          "11": 29,
+          "12": 34,
+          "13": 32,
+          "14": 34,
+          "15": 33,
+          "16": 30,
+          "17": 39,
+          "18": 32,
+          "19": 32,
+          "20": 29
+        },
+        "historical_roster_removals": 7,
+        "historical_adds": 7
+      },
+      "S": {
+        "total": 15448.0,
+        "diff_total": 297.5,
+        "diff_per_matchup": 14.9,
+        "ci95": [
+          -17.7,
+          43.8
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 12,
+        "adds": 137,
+        "adds_per_matchup": 6.85,
+        "failed_contested": 9,
+        "forced_drops": 4,
+        "ir_locked_processes": 0,
+        "record": "11-9",
+        "per_matchup": {
+          "1": 590.0,
+          "2": 885.5,
+          "3": 839.5,
+          "4": 782.5,
+          "5": 766.5,
+          "6": 608.0,
+          "7": 1032.0,
+          "8": 354.0,
+          "9": 675.0,
+          "10": 947.0,
+          "11": 817.5,
+          "12": 805.0,
+          "13": 759.0,
+          "14": 687.0,
+          "15": 786.0,
+          "16": 688.5,
+          "17": 917.0,
+          "18": 867.0,
+          "19": 836.0,
+          "20": 805.0
+        },
+        "gp": {
+          "1": 23,
+          "2": 35,
+          "3": 32,
+          "4": 31,
+          "5": 32,
+          "6": 28,
+          "7": 36,
+          "8": 16,
+          "9": 23,
+          "10": 31,
+          "11": 31,
+          "12": 34,
+          "13": 31,
+          "14": 32,
+          "15": 34,
+          "16": 31,
+          "17": 40,
+          "18": 36,
+          "19": 35,
+          "20": 31
+        }
+      },
+      "G": {
+        "total": 14028.5,
+        "diff_total": -1122.0,
+        "diff_per_matchup": -56.1,
+        "ci95": [
+          -83.8,
+          -27.6
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 4,
+        "adds": 4,
+        "adds_per_matchup": 0.2,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 1,
+        "record": "10-10",
+        "per_matchup": {
+          "1": 723.5,
+          "2": 725.0,
+          "3": 817.0,
+          "4": 788.5,
+          "5": 681.0,
+          "6": 590.5,
+          "7": 954.5,
+          "8": 350.0,
+          "9": 644.0,
+          "10": 763.5,
+          "11": 605.5,
+          "12": 690.5,
+          "13": 705.5,
+          "14": 544.0,
+          "15": 669.0,
+          "16": 582.0,
+          "17": 882.0,
+          "18": 833.0,
+          "19": 771.5,
+          "20": 708.0
+        },
+        "gp": {
+          "1": 26,
+          "2": 29,
+          "3": 29,
+          "4": 29,
+          "5": 25,
+          "6": 27,
+          "7": 31,
+          "8": 15,
+          "9": 24,
+          "10": 25,
+          "11": 23,
+          "12": 29,
+          "13": 28,
+          "14": 26,
+          "15": 29,
+          "16": 28,
+          "17": 33,
+          "18": 29,
+          "19": 33,
+          "20": 28
+        }
+      },
+      "G2": {
+        "total": 14506.5,
+        "diff_total": -644.0,
+        "diff_per_matchup": -32.2,
+        "ci95": [
+          -60.6,
+          -3.4
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 7,
+        "adds": 56,
+        "adds_per_matchup": 2.8,
+        "failed_contested": 2,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "11-8-1",
+        "per_matchup": {
+          "1": 716.5,
+          "2": 816.5,
+          "3": 839.0,
+          "4": 809.0,
+          "5": 799.5,
+          "6": 647.5,
+          "7": 999.0,
+          "8": 288.0,
+          "9": 594.0,
+          "10": 831.0,
+          "11": 678.5,
+          "12": 675.0,
+          "13": 707.0,
+          "14": 579.0,
+          "15": 774.5,
+          "16": 532.0,
+          "17": 889.0,
+          "18": 725.0,
+          "19": 796.5,
+          "20": 810.0
+        },
+        "gp": {
+          "1": 25,
+          "2": 34,
+          "3": 32,
+          "4": 30,
+          "5": 31,
+          "6": 24,
+          "7": 34,
+          "8": 13,
+          "9": 20,
+          "10": 26,
+          "11": 27,
+          "12": 29,
+          "13": 28,
+          "14": 27,
+          "15": 30,
+          "16": 22,
+          "17": 33,
+          "18": 29,
+          "19": 34,
+          "20": 32
+        }
+      },
+      "H": {
+        "total": 15247.5,
+        "diff_total": 97.0,
+        "diff_per_matchup": 4.8,
+        "ci95": [
+          -46.9,
+          49.8
+        ],
+        "matchups": 20,
+        "won_matchups_vs_base": 12,
+        "adds": 89,
+        "adds_per_matchup": 4.45,
+        "failed_contested": 5,
+        "forced_drops": 4,
+        "ir_locked_processes": 0,
+        "record": "11-9",
+        "per_matchup": {
+          "1": 521.5,
+          "2": 731.5,
+          "3": 790.5,
+          "4": 659.5,
+          "5": 864.5,
+          "6": 566.5,
+          "7": 1036.5,
+          "8": 428.0,
+          "9": 665.5,
+          "10": 963.0,
+          "11": 864.0,
+          "12": 881.0,
+          "13": 820.5,
+          "14": 688.0,
+          "15": 842.0,
+          "16": 735.0,
+          "17": 755.5,
+          "18": 834.0,
+          "19": 848.5,
+          "20": 752.0
+        },
+        "gp": {
+          "1": 20,
+          "2": 28,
+          "3": 31,
+          "4": 25,
+          "5": 31,
+          "6": 27,
+          "7": 35,
+          "8": 20,
+          "9": 23,
+          "10": 31,
+          "11": 36,
+          "12": 35,
+          "13": 35,
+          "14": 29,
+          "15": 36,
+          "16": 32,
+          "17": 36,
+          "18": 36,
+          "19": 35,
+          "20": 28
+        }
+      },
+      "diagnostics": {
+        "S": {
+          "drops": 135,
+          "claim_drops": 131,
+          "forced_ir_drops": 4,
+          "already_other_owned": 8,
+          "newly_other_owned96h": 10,
+          "reclaimed96h": 10,
+          "regret14": 6,
+          "regret28": 4,
+          "top9_regret": 8,
+          "ownership_censored": 2,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 84,
+          "worst": [
+            {
+              "date": "2025-11-21",
+              "add": 5104155,
+              "add_name": "Bilal Coulibaly",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 6.87,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                3064290,
+                4278039,
+                2490149,
+                4397002,
+                5104155,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 192.5,
+                  "gp": 6,
+                  "ppg": 32.083,
+                  "censored": false
+                },
+                "add": {
+                  "total": 76.5,
+                  "gp": 6,
+                  "ppg": 12.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 223.5,
+                  "gp": 8,
+                  "ppg": 27.938,
+                  "censored": false
+                },
+                "add": {
+                  "total": 78.5,
+                  "gp": 7,
+                  "ppg": 11.214,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 19.333
+            },
+            {
+              "date": "2025-12-05",
+              "add": 4433629,
+              "add_name": "Ryan Nembhard",
+              "drop": 4431671,
+              "drop_name": "Jaden McDaniels",
+              "status": "EXECUTED",
+              "gain": 8.95,
+              "blockers": [
+                "Jaden McDaniels is protected top 11 by asset"
+              ],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                4278104,
+                4278594,
+                4432639,
+                4683747,
+                4433629,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 107.5,
+                  "gp": 5,
+                  "ppg": 21.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 79.5,
+                  "gp": 5,
+                  "ppg": 15.9,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 192.0,
+                  "gp": 11,
+                  "ppg": 17.455,
+                  "censored": false
+                },
+                "add": {
+                  "total": 146.5,
+                  "gp": 12,
+                  "ppg": 12.208,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 5.6
+            },
+            {
+              "date": "2026-01-02",
+              "add": 4395626,
+              "add_name": "Tre Jones",
+              "drop": 3908845,
+              "drop_name": "John Collins",
+              "status": "EXECUTED",
+              "gain": 20.19,
+              "blockers": [],
+              "roster": [
+                3112335,
+                3202,
+                4396993,
+                3907497,
+                4278067,
+                4278104,
+                4432816,
+                4712849,
+                2490149,
+                4898371,
+                6589,
+                4395626,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 154.5,
+                  "gp": 6,
+                  "ppg": 25.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 155.5,
+                  "gp": 7,
+                  "ppg": 22.214,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 243.5,
+                  "gp": 11,
+                  "ppg": 22.136,
+                  "censored": false
+                },
+                "add": {
+                  "total": 266.5,
+                  "gp": 11,
+                  "ppg": 24.227,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 3.536
+            },
+            {
+              "date": "2026-01-20",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4278594,
+              "drop_name": "Naji Marshall",
+              "status": "EXECUTED",
+              "gain": 8.73,
+              "blockers": [
+                "Naji Marshall is protected top 11 by asset"
+              ],
+              "roster": [
+                3112335,
+                3202,
+                4396993,
+                3907497,
+                4278104,
+                4432816,
+                4278067,
+                6589,
+                3064290,
+                4433249,
+                4709138,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                3
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.5,
+                  "gp": 4,
+                  "ppg": 23.375,
+                  "censored": false
+                },
+                "add": {
+                  "total": 175.0,
+                  "gp": 8,
+                  "ppg": 21.875,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 206.5,
+                  "gp": 9,
+                  "ppg": 22.944,
+                  "censored": false
+                },
+                "add": {
+                  "total": 264.5,
+                  "gp": 12,
+                  "ppg": 22.042,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.5
+            },
+            {
+              "date": "2025-11-16",
+              "add": 5144091,
+              "add_name": "Jeremiah Fears",
+              "drop": 4433249,
+              "drop_name": "Moussa Diabate",
+              "status": "EXECUTED",
+              "gain": 7.95,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                3064290,
+                4432848,
+                4278594,
+                4397136,
+                5144091,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 122.5,
+                  "gp": 7,
+                  "ppg": 17.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 129.5,
+                  "gp": 8,
+                  "ppg": 16.188,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 166.5,
+                  "gp": 11,
+                  "ppg": 15.136,
+                  "censored": false
+                },
+                "add": {
+                  "total": 251.0,
+                  "gp": 14,
+                  "ppg": 17.929,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.312
+            }
+          ],
+          "regret_claim_drops": 6,
+          "regrets": [
+            {
+              "date": "2025-11-16",
+              "add": 5144091,
+              "add_name": "Jeremiah Fears",
+              "drop": 4433249,
+              "drop_name": "Moussa Diabate",
+              "status": "EXECUTED",
+              "gain": 7.95,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                3064290,
+                4432848,
+                4278594,
+                4397136,
+                5144091,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 122.5,
+                  "gp": 7,
+                  "ppg": 17.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 129.5,
+                  "gp": 8,
+                  "ppg": 16.188,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 166.5,
+                  "gp": 11,
+                  "ppg": 15.136,
+                  "censored": false
+                },
+                "add": {
+                  "total": 251.0,
+                  "gp": 14,
+                  "ppg": 17.929,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.312
+            },
+            {
+              "date": "2025-11-21",
+              "add": 5104155,
+              "add_name": "Bilal Coulibaly",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 6.87,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                3064290,
+                4278039,
+                2490149,
+                4397002,
+                5104155,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 192.5,
+                  "gp": 6,
+                  "ppg": 32.083,
+                  "censored": false
+                },
+                "add": {
+                  "total": 76.5,
+                  "gp": 6,
+                  "ppg": 12.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 223.5,
+                  "gp": 8,
+                  "ppg": 27.938,
+                  "censored": false
+                },
+                "add": {
+                  "total": 78.5,
+                  "gp": 7,
+                  "ppg": 11.214,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 19.333
+            },
+            {
+              "date": "2025-12-05",
+              "add": 4433629,
+              "add_name": "Ryan Nembhard",
+              "drop": 4431671,
+              "drop_name": "Jaden McDaniels",
+              "status": "EXECUTED",
+              "gain": 8.95,
+              "blockers": [
+                "Jaden McDaniels is protected top 11 by asset"
+              ],
+              "roster": [
+                4395725,
+                3112335,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                4278104,
+                4278594,
+                4432639,
+                4683747,
+                4433629,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 107.5,
+                  "gp": 5,
+                  "ppg": 21.5,
+                  "censored": false
+                },
+                "add": {
+                  "total": 79.5,
+                  "gp": 5,
+                  "ppg": 15.9,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 192.0,
+                  "gp": 11,
+                  "ppg": 17.455,
+                  "censored": false
+                },
+                "add": {
+                  "total": 146.5,
+                  "gp": 12,
+                  "ppg": 12.208,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 5.6
+            },
+            {
+              "date": "2026-01-02",
+              "add": 4395626,
+              "add_name": "Tre Jones",
+              "drop": 3908845,
+              "drop_name": "John Collins",
+              "status": "EXECUTED",
+              "gain": 20.19,
+              "blockers": [],
+              "roster": [
+                3112335,
+                3202,
+                4396993,
+                3907497,
+                4278067,
+                4278104,
+                4432816,
+                4712849,
+                2490149,
+                4898371,
+                6589,
+                4395626,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 154.5,
+                  "gp": 6,
+                  "ppg": 25.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 155.5,
+                  "gp": 7,
+                  "ppg": 22.214,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 243.5,
+                  "gp": 11,
+                  "ppg": 22.136,
+                  "censored": false
+                },
+                "add": {
+                  "total": 266.5,
+                  "gp": 11,
+                  "ppg": 24.227,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 3.536
+            },
+            {
+              "date": "2026-01-20",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4278594,
+              "drop_name": "Naji Marshall",
+              "status": "EXECUTED",
+              "gain": 8.73,
+              "blockers": [
+                "Naji Marshall is protected top 11 by asset"
+              ],
+              "roster": [
+                3112335,
+                3202,
+                4396993,
+                3907497,
+                4278104,
+                4432816,
+                4278067,
+                6589,
+                3064290,
+                4433249,
+                4709138,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                3
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.5,
+                  "gp": 4,
+                  "ppg": 23.375,
+                  "censored": false
+                },
+                "add": {
+                  "total": 175.0,
+                  "gp": 8,
+                  "ppg": 21.875,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 206.5,
+                  "gp": 9,
+                  "ppg": 22.944,
+                  "censored": false
+                },
+                "add": {
+                  "total": 264.5,
+                  "gp": 12,
+                  "ppg": 22.042,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.5
+            },
+            {
+              "date": "2026-01-23",
+              "add": 4683747,
+              "add_name": "Jaylon Tyson",
+              "drop": 4397002,
+              "drop_name": "Ayo Dosunmu",
+              "status": "EXECUTED",
+              "gain": 22.28,
+              "blockers": [],
+              "roster": [
+                3112335,
+                3202,
+                4396993,
+                3907497,
+                4278104,
+                4432816,
+                4278067,
+                6589,
+                3064290,
+                4433249,
+                4709138,
+                4683747,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                9
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 163.0,
+                  "gp": 7,
+                  "ppg": 23.286,
+                  "censored": false
+                },
+                "add": {
+                  "total": 160.5,
+                  "gp": 7,
+                  "ppg": 22.929,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 221.0,
+                  "gp": 10,
+                  "ppg": 22.1,
+                  "censored": false
+                },
+                "add": {
+                  "total": 207.5,
+                  "gp": 11,
+                  "ppg": 18.864,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 0.357
+            }
+          ],
+          "false_holds_g2": 35,
+          "held_s_swaps": 46,
+          "regret_union_including_top9_and_forced": 8
+        },
+        "G": {
+          "drops": 2,
+          "claim_drops": 2,
+          "forced_ir_drops": 0,
+          "already_other_owned": 0,
+          "newly_other_owned96h": 0,
+          "reclaimed96h": 0,
+          "regret14": 0,
+          "regret28": 0,
+          "top9_regret": 0,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 0,
+          "worst": [],
+          "regret_claim_drops": 0,
+          "regrets": [],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 0
+        },
+        "G2": {
+          "drops": 54,
+          "claim_drops": 54,
+          "forced_ir_drops": 0,
+          "already_other_owned": 10,
+          "newly_other_owned96h": 4,
+          "reclaimed96h": 4,
+          "regret14": 4,
+          "regret28": 4,
+          "top9_regret": 4,
+          "ownership_censored": 4,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 32,
+          "worst": [
+            {
+              "date": "2025-12-07",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4683747,
+              "drop_name": "Jaylon Tyson",
+              "status": "EXECUTED",
+              "gain": 18.26,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                2490149,
+                4432639,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 81.0,
+                  "gp": 4,
+                  "ppg": 20.25,
+                  "censored": false
+                },
+                "add": {
+                  "total": 21.0,
+                  "gp": 2,
+                  "ppg": 10.5,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 202.0,
+                  "gp": 11,
+                  "ppg": 18.364,
+                  "censored": false
+                },
+                "add": {
+                  "total": 151.5,
+                  "gp": 10,
+                  "ppg": 15.15,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 9.75
+            },
+            {
+              "date": "2025-12-07",
+              "add": 5144091,
+              "add_name": "Jeremiah Fears",
+              "drop": 4432639,
+              "drop_name": "Jabari Smith Jr.",
+              "status": "EXECUTED",
+              "gain": 16.3,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                2490149,
+                4397002,
+                5144091,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.0,
+                  "gp": 4,
+                  "ppg": 23.25,
+                  "censored": false
+                },
+                "add": {
+                  "total": 68.0,
+                  "gp": 5,
+                  "ppg": 13.6,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 244.0,
+                  "gp": 11,
+                  "ppg": 22.182,
+                  "censored": false
+                },
+                "add": {
+                  "total": 158.0,
+                  "gp": 12,
+                  "ppg": 13.167,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 9.65
+            },
+            {
+              "date": "2026-01-20",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4278594,
+              "drop_name": "Naji Marshall",
+              "status": "EXECUTED",
+              "gain": 8.73,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                4712849,
+                4433249,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                3
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.5,
+                  "gp": 4,
+                  "ppg": 23.375,
+                  "censored": false
+                },
+                "add": {
+                  "total": 175.0,
+                  "gp": 8,
+                  "ppg": 21.875,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 206.5,
+                  "gp": 9,
+                  "ppg": 22.944,
+                  "censored": false
+                },
+                "add": {
+                  "total": 264.5,
+                  "gp": 12,
+                  "ppg": 22.042,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.5
+            },
+            {
+              "date": "2026-03-01",
+              "add": 3936099,
+              "add_name": "Derrick Jones Jr.",
+              "drop": 2991070,
+              "drop_name": "Jerami Grant",
+              "status": "EXECUTED",
+              "gain": 8.12,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4600663,
+                2490149,
+                4278067,
+                4683692,
+                3936099,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 117.5,
+                  "gp": 6,
+                  "ppg": 19.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 166.0,
+                  "gp": 9,
+                  "ppg": 18.444,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 228.0,
+                  "gp": 12,
+                  "ppg": 19.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 269.0,
+                  "gp": 16,
+                  "ppg": 16.812,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.139
+            }
+          ],
+          "regret_claim_drops": 4,
+          "regrets": [
+            {
+              "date": "2025-12-07",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4683747,
+              "drop_name": "Jaylon Tyson",
+              "status": "EXECUTED",
+              "gain": 18.26,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                2490149,
+                4432639,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 81.0,
+                  "gp": 4,
+                  "ppg": 20.25,
+                  "censored": false
+                },
+                "add": {
+                  "total": 21.0,
+                  "gp": 2,
+                  "ppg": 10.5,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 202.0,
+                  "gp": 11,
+                  "ppg": 18.364,
+                  "censored": false
+                },
+                "add": {
+                  "total": 151.5,
+                  "gp": 10,
+                  "ppg": 15.15,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 9.75
+            },
+            {
+              "date": "2025-12-07",
+              "add": 5144091,
+              "add_name": "Jeremiah Fears",
+              "drop": 4432639,
+              "drop_name": "Jabari Smith Jr.",
+              "status": "EXECUTED",
+              "gain": 16.3,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                2490149,
+                4397002,
+                5144091,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.0,
+                  "gp": 4,
+                  "ppg": 23.25,
+                  "censored": false
+                },
+                "add": {
+                  "total": 68.0,
+                  "gp": 5,
+                  "ppg": 13.6,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 244.0,
+                  "gp": 11,
+                  "ppg": 22.182,
+                  "censored": false
+                },
+                "add": {
+                  "total": 158.0,
+                  "gp": 12,
+                  "ppg": 13.167,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 9.65
+            },
+            {
+              "date": "2026-01-20",
+              "add": 4397002,
+              "add_name": "Ayo Dosunmu",
+              "drop": 4278594,
+              "drop_name": "Naji Marshall",
+              "status": "EXECUTED",
+              "gain": 8.73,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4278067,
+                4600663,
+                4712849,
+                4433249,
+                4397002,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                3
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 93.5,
+                  "gp": 4,
+                  "ppg": 23.375,
+                  "censored": false
+                },
+                "add": {
+                  "total": 175.0,
+                  "gp": 8,
+                  "ppg": 21.875,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 206.5,
+                  "gp": 9,
+                  "ppg": 22.944,
+                  "censored": false
+                },
+                "add": {
+                  "total": 264.5,
+                  "gp": 12,
+                  "ppg": 22.042,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.5
+            },
+            {
+              "date": "2026-03-01",
+              "add": 3936099,
+              "add_name": "Derrick Jones Jr.",
+              "drop": 2991070,
+              "drop_name": "Jerami Grant",
+              "status": "EXECUTED",
+              "gain": 8.12,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4278104,
+                3064290,
+                3202,
+                4432816,
+                4396993,
+                4600663,
+                2490149,
+                4278067,
+                4683692,
+                3936099,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 117.5,
+                  "gp": 6,
+                  "ppg": 19.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 166.0,
+                  "gp": 9,
+                  "ppg": 18.444,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 228.0,
+                  "gp": 12,
+                  "ppg": 19.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 269.0,
+                  "gp": 16,
+                  "ppg": 16.812,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 1.139
+            }
+          ],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 4
+        },
+        "H": {
+          "drops": 87,
+          "claim_drops": 83,
+          "forced_ir_drops": 4,
+          "already_other_owned": 12,
+          "newly_other_owned96h": 4,
+          "reclaimed96h": 4,
+          "regret14": 1,
+          "regret28": 1,
+          "top9_regret": 3,
+          "ownership_censored": 3,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 46,
+          "worst": [
+            {
+              "date": "2025-11-23",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 35.06,
+              "blockers": [
+                "Zach Edey is protected top 11 by asset"
+              ],
+              "roster": [
+                4395725,
+                3112335,
+                4431671,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                4278039,
+                6589,
+                4395630,
+                3155526,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 171.5,
+                  "gp": 6,
+                  "ppg": 28.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 124.5,
+                  "gp": 7,
+                  "ppg": 17.786,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 185.0,
+                  "gp": 7,
+                  "ppg": 26.429,
+                  "censored": false
+                },
+                "add": {
+                  "total": 204.0,
+                  "gp": 12,
+                  "ppg": 17.0,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 10.797
+            },
+            {
+              "date": "2025-11-18",
+              "add": 4395630,
+              "add_name": "Devin Vassell",
+              "drop": 4433249,
+              "drop_name": "Moussa Diabate",
+              "status": "EXECUTED",
+              "gain": 5.89,
+              "blockers": [
+                "Moussa Diabate is protected top 11 by asset"
+              ],
+              "roster": [
+                4395725,
+                3112335,
+                4431671,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                4600663,
+                4278039,
+                6589,
+                4395630,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                13
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 116.5,
+                  "gp": 7,
+                  "ppg": 16.643,
+                  "censored": false
+                },
+                "add": {
+                  "total": 154.5,
+                  "gp": 6,
+                  "ppg": 25.75,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 154.0,
+                  "gp": 11,
+                  "ppg": 14.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 279.0,
+                  "gp": 12,
+                  "ppg": 23.25,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -9.107
+            },
+            {
+              "date": "2025-11-09",
+              "add": 4278067,
+              "add_name": "Nic Claxton",
+              "drop": 4709138,
+              "drop_name": "Brandin Podziemski",
+              "status": "EXECUTED",
+              "gain": 5.64,
+              "blockers": [],
+              "roster": [
+                4395725,
+                3112335,
+                4431671,
+                3202,
+                6589,
+                4432816,
+                4396993,
+                3907497,
+                2583632,
+                4683692,
+                4432810,
+                4278067,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 139.5,
+                  "gp": 8,
+                  "ppg": 17.438,
+                  "censored": false
+                },
+                "add": {
+                  "total": 171.0,
+                  "gp": 6,
+                  "ppg": 28.5,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 232.5,
+                  "gp": 14,
+                  "ppg": 16.607,
+                  "censored": false
+                },
+                "add": {
+                  "total": 367.0,
+                  "gp": 14,
+                  "ppg": 26.214,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -11.062
+            }
+          ],
+          "regret_claim_drops": 1,
+          "regrets": [
+            {
+              "date": "2025-11-23",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 4600663,
+              "drop_name": "Zach Edey",
+              "status": "EXECUTED",
+              "gain": 35.06,
+              "blockers": [
+                "Zach Edey is protected top 11 by asset"
+              ],
+              "roster": [
+                4395725,
+                3112335,
+                4431671,
+                3202,
+                4432816,
+                4396993,
+                3907497,
+                4278067,
+                4278039,
+                6589,
+                4395630,
+                3155526,
+                4065648,
+                6606
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 171.5,
+                  "gp": 6,
+                  "ppg": 28.583,
+                  "censored": false
+                },
+                "add": {
+                  "total": 124.5,
+                  "gp": 7,
+                  "ppg": 17.786,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 185.0,
+                  "gp": 7,
+                  "ppg": 26.429,
+                  "censored": false
+                },
+                "add": {
+                  "total": 204.0,
+                  "gp": 12,
+                  "ppg": 17.0,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 10.797
+            }
+          ],
+          "false_holds_g2": 22,
+          "held_s_swaps": 41,
+          "regret_union_including_top9_and_forced": 3
+        }
+      },
+      "contrasts": {
+        "G2-B": {
+          "n": 20,
+          "mean": -32.2,
+          "ci95": [
+            -60.6,
+            -3.4
+          ]
+        },
+        "G2-S": {
+          "n": 20,
+          "mean": -47.08,
+          "ci95": [
+            -76.2,
+            -14.1
+          ]
+        },
+        "G2-H": {
+          "n": 20,
+          "mean": -37.05,
+          "ci95": [
+            -86.6,
+            16.6
+          ]
+        }
+      },
+      "coverage": {
+        "last_roster_date": "2026-03-15",
+        "last_scheduled_date": "2026-04-12",
+        "last_box_date": "2026-04-12"
+      }
+    },
+    "2027": {
+      "B": {
+        "total": 3734.0,
+        "diff_total": 0.0,
+        "diff_per_matchup": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "matchups": 5,
+        "won_matchups_vs_base": 0,
+        "adds": 0,
+        "adds_per_matchup": 0.0,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "3-2",
+        "per_matchup": {
+          "1": 757.0,
+          "2": 716.0,
+          "3": 681.5,
+          "4": 750.0,
+          "5": 829.5
+        },
+        "gp": {
+          "1": 30,
+          "2": 34,
+          "3": 27,
+          "4": 33,
+          "5": 31
+        },
+        "historical_roster_removals": 14,
+        "historical_adds": 16
+      },
+      "S": {
+        "total": 3738.0,
+        "diff_total": 4.0,
+        "diff_per_matchup": 0.8,
+        "ci95": [
+          -29.2,
+          33.4
+        ],
+        "matchups": 5,
+        "won_matchups_vs_base": 2,
+        "adds": 35,
+        "adds_per_matchup": 7.0,
+        "failed_contested": 1,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "4-1",
+        "per_matchup": {
+          "1": 704.0,
+          "2": 744.0,
+          "3": 736.5,
+          "4": 736.0,
+          "5": 817.5
+        },
+        "gp": {
+          "1": 27,
+          "2": 35,
+          "3": 30,
+          "4": 34,
+          "5": 34
+        }
+      },
+      "G": {
+        "total": 3664.5,
+        "diff_total": -69.5,
+        "diff_per_matchup": -13.9,
+        "ci95": [
+          -76.0,
+          48.2
+        ],
+        "matchups": 5,
+        "won_matchups_vs_base": 3,
+        "adds": 5,
+        "adds_per_matchup": 1.0,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "4-1",
+        "per_matchup": {
+          "1": 770.0,
+          "2": 745.0,
+          "3": 766.5,
+          "4": 666.0,
+          "5": 717.0
+        },
+        "gp": {
+          "1": 29,
+          "2": 32,
+          "3": 29,
+          "4": 32,
+          "5": 29
+        }
+      },
+      "G2": {
+        "total": 3922.5,
+        "diff_total": 188.5,
+        "diff_per_matchup": 37.7,
+        "ci95": [
+          6.1,
+          70.5
+        ],
+        "matchups": 5,
+        "won_matchups_vs_base": 4,
+        "adds": 27,
+        "adds_per_matchup": 5.4,
+        "failed_contested": 0,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "3-2",
+        "per_matchup": {
+          "1": 785.5,
+          "2": 804.0,
+          "3": 699.0,
+          "4": 733.5,
+          "5": 900.5
+        },
+        "gp": {
+          "1": 30,
+          "2": 35,
+          "3": 29,
+          "4": 36,
+          "5": 36
+        }
+      },
+      "H": {
+        "total": 3687.5,
+        "diff_total": -46.5,
+        "diff_per_matchup": -9.3,
+        "ci95": [
+          -76.3,
+          57.7
+        ],
+        "matchups": 5,
+        "won_matchups_vs_base": 2,
+        "adds": 25,
+        "adds_per_matchup": 5.0,
+        "failed_contested": 2,
+        "forced_drops": 0,
+        "ir_locked_processes": 0,
+        "record": "4-1",
+        "per_matchup": {
+          "1": 648.5,
+          "2": 647.5,
+          "3": 727.0,
+          "4": 722.5,
+          "5": 942.0
+        },
+        "gp": {
+          "1": 24,
+          "2": 29,
+          "3": 28,
+          "4": 32,
+          "5": 38
+        }
+      },
+      "diagnostics": {
+        "S": {
+          "drops": 32,
+          "claim_drops": 32,
+          "forced_ir_drops": 0,
+          "already_other_owned": 0,
+          "newly_other_owned96h": 2,
+          "reclaimed96h": 2,
+          "regret14": 2,
+          "regret28": 0,
+          "top9_regret": 2,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 14,
+          "good_swaps": 21,
+          "worst": [
+            {
+              "date": "2026-11-10",
+              "add": 3134907,
+              "add_name": "Kyle Kuzma",
+              "drop": 4397136,
+              "drop_name": "Saddiq Bey",
+              "status": "EXECUTED",
+              "gain": 16.46,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                3468,
+                4433249,
+                4709138,
+                3155526,
+                3134908,
+                3134907,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                9
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 166.0,
+                  "gp": 8,
+                  "ppg": 20.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 103.5,
+                  "gp": 7,
+                  "ppg": 14.786,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 229.5,
+                  "gp": 13,
+                  "ppg": 17.654,
+                  "censored": true
+                },
+                "add": {
+                  "total": 185.0,
+                  "gp": 12,
+                  "ppg": 15.417,
+                  "censored": true
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 5.964
+            },
+            {
+              "date": "2026-11-03",
+              "add": 4066436,
+              "add_name": "De'Anthony Melton",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 18.68,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                3468,
+                4433249,
+                4431679,
+                4709138,
+                3155526,
+                4066436,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 105.0,
+                  "gp": 7,
+                  "ppg": 15.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 76.5,
+                  "gp": 6,
+                  "ppg": 12.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 197.0,
+                  "gp": 13,
+                  "ppg": 15.154,
+                  "censored": false
+                },
+                "add": {
+                  "total": 189.5,
+                  "gp": 12,
+                  "ppg": 15.792,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.25
+            }
+          ],
+          "regret_claim_drops": 2,
+          "regrets": [
+            {
+              "date": "2026-11-03",
+              "add": 4066436,
+              "add_name": "De'Anthony Melton",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 18.68,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                3468,
+                4433249,
+                4431679,
+                4709138,
+                3155526,
+                4066436,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 105.0,
+                  "gp": 7,
+                  "ppg": 15.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 76.5,
+                  "gp": 6,
+                  "ppg": 12.75,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 197.0,
+                  "gp": 13,
+                  "ppg": 15.154,
+                  "censored": false
+                },
+                "add": {
+                  "total": 189.5,
+                  "gp": 12,
+                  "ppg": 15.792,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 2.25
+            },
+            {
+              "date": "2026-11-10",
+              "add": 3134907,
+              "add_name": "Kyle Kuzma",
+              "drop": 4397136,
+              "drop_name": "Saddiq Bey",
+              "status": "EXECUTED",
+              "gain": 16.46,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                3468,
+                4433249,
+                4709138,
+                3155526,
+                3134908,
+                3134907,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                9
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 166.0,
+                  "gp": 8,
+                  "ppg": 20.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 103.5,
+                  "gp": 7,
+                  "ppg": 14.786,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 229.5,
+                  "gp": 13,
+                  "ppg": 17.654,
+                  "censored": true
+                },
+                "add": {
+                  "total": 185.0,
+                  "gp": 12,
+                  "ppg": 15.417,
+                  "censored": true
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 5.964
+            }
+          ],
+          "false_holds_g2": 7,
+          "held_s_swaps": 9,
+          "regret_union_including_top9_and_forced": 2
+        },
+        "G": {
+          "drops": 2,
+          "claim_drops": 2,
+          "forced_ir_drops": 0,
+          "already_other_owned": 0,
+          "newly_other_owned96h": 0,
+          "reclaimed96h": 0,
+          "regret14": 0,
+          "regret28": 0,
+          "top9_regret": 0,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 0,
+          "good_swaps": 2,
+          "worst": [],
+          "regret_claim_drops": 0,
+          "regrets": [],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 0
+        },
+        "G2": {
+          "drops": 24,
+          "claim_drops": 24,
+          "forced_ir_drops": 0,
+          "already_other_owned": 2,
+          "newly_other_owned96h": 1,
+          "reclaimed96h": 1,
+          "regret14": 0,
+          "regret28": 0,
+          "top9_regret": 1,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 10,
+          "good_swaps": 14,
+          "worst": [
+            {
+              "date": "2026-10-27",
+              "add": 4914336,
+              "add_name": "4914336",
+              "drop": 4900671,
+              "drop_name": "Ajay Mitchell",
+              "status": "EXECUTED",
+              "gain": 30.08,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4709138,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4432639,
+                4066457,
+                3934673,
+                4397077,
+                4431679,
+                4914336,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                2
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 136.5,
+                  "gp": 6,
+                  "ppg": 22.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 0,
+                  "gp": 0,
+                  "ppg": null,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 229.5,
+                  "gp": 12,
+                  "ppg": 19.125,
+                  "censored": false
+                },
+                "add": {
+                  "total": 0,
+                  "gp": 0,
+                  "ppg": null,
+                  "censored": false
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 22.75
+            }
+          ],
+          "regret_claim_drops": 0,
+          "regrets": [],
+          "false_holds_g2": 0,
+          "held_s_swaps": 0,
+          "regret_union_including_top9_and_forced": 1
+        },
+        "H": {
+          "drops": 22,
+          "claim_drops": 22,
+          "forced_ir_drops": 0,
+          "already_other_owned": 3,
+          "newly_other_owned96h": 2,
+          "reclaimed96h": 2,
+          "regret14": 1,
+          "regret28": 1,
+          "top9_regret": 2,
+          "ownership_censored": 0,
+          "outcome_censored14": 0,
+          "outcome_censored28": 8,
+          "good_swaps": 14,
+          "worst": [
+            {
+              "date": "2026-11-03",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 20.03,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                4900671,
+                3468,
+                4397077,
+                4433249,
+                4709138,
+                3155526,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 105.0,
+                  "gp": 7,
+                  "ppg": 15.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 83.0,
+                  "gp": 8,
+                  "ppg": 10.375,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 197.0,
+                  "gp": 13,
+                  "ppg": 15.154,
+                  "censored": false
+                },
+                "add": {
+                  "total": 196.0,
+                  "gp": 14,
+                  "ppg": 14.0,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 4.625
+            },
+            {
+              "date": "2026-11-13",
+              "add": 4397189,
+              "add_name": "Jalen Smith",
+              "drop": 3133628,
+              "drop_name": "Myles Turner",
+              "status": "EXECUTED",
+              "gain": 41.85,
+              "blockers": [
+                "Myles Turner is OUT -- injured men get a human look"
+              ],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                3468,
+                4709138,
+                4278078,
+                4397136,
+                3032976,
+                4397189,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                8
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 142.5,
+                  "gp": 6,
+                  "ppg": 23.75,
+                  "censored": false
+                },
+                "add": {
+                  "total": 142.5,
+                  "gp": 5,
+                  "ppg": 28.5,
+                  "censored": false
+                }
+              },
+              "regret14": false,
+              "28": {
+                "drop": {
+                  "total": 177.5,
+                  "gp": 8,
+                  "ppg": 22.188,
+                  "censored": true
+                },
+                "add": {
+                  "total": 215.0,
+                  "gp": 9,
+                  "ppg": 23.889,
+                  "censored": true
+                }
+              },
+              "regret28": false,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": -4.75
+            }
+          ],
+          "regret_claim_drops": 1,
+          "regrets": [
+            {
+              "date": "2026-11-03",
+              "add": 3155526,
+              "add_name": "Dillon Brooks",
+              "drop": 4433192,
+              "drop_name": "Tari Eason",
+              "status": "EXECUTED",
+              "gain": 20.03,
+              "blockers": [],
+              "roster": [
+                3112335,
+                4433627,
+                5174563,
+                3907497,
+                4701230,
+                4066457,
+                4900671,
+                3468,
+                4397077,
+                4433249,
+                4709138,
+                3155526,
+                3102531,
+                4701232
+              ],
+              "already_other_owned": false,
+              "other_teams_96h": [
+                17
+              ],
+              "reclaimed": true,
+              "ownership_censored": false,
+              "14": {
+                "drop": {
+                  "total": 105.0,
+                  "gp": 7,
+                  "ppg": 15.0,
+                  "censored": false
+                },
+                "add": {
+                  "total": 83.0,
+                  "gp": 8,
+                  "ppg": 10.375,
+                  "censored": false
+                }
+              },
+              "regret14": true,
+              "28": {
+                "drop": {
+                  "total": 197.0,
+                  "gp": 13,
+                  "ppg": 15.154,
+                  "censored": false
+                },
+                "add": {
+                  "total": 196.0,
+                  "gp": 14,
+                  "ppg": 14.0,
+                  "censored": false
+                }
+              },
+              "regret28": true,
+              "top9_regret": true,
+              "regret": true,
+              "ppg_loss14": 4.625
+            }
+          ],
+          "false_holds_g2": 6,
+          "held_s_swaps": 8,
+          "regret_union_including_top9_and_forced": 2
+        }
+      },
+      "contrasts": {
+        "G2-B": {
+          "n": 5,
+          "mean": 37.7,
+          "ci95": [
+            6.1,
+            70.5
+          ]
+        },
+        "G2-S": {
+          "n": 5,
+          "mean": 36.9,
+          "ci95": [
+            -6.7,
+            77.5
+          ]
+        },
+        "G2-H": {
+          "n": 5,
+          "mean": 47.0,
+          "ci95": [
+            -22.9,
+            119.6
+          ]
+        }
+      },
+      "coverage": {
+        "last_roster_date": "2026-11-28",
+        "last_scheduled_date": "2026-12-08",
+        "last_box_date": "2026-12-07"
+      }
+    }
+  },
+  "pooled": {
+    "B": {
+      "n": 25,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "S": {
+      "n": 25,
+      "mean": 12.06,
+      "ci95": [
+        -14.6,
+        36.4
+      ]
+    },
+    "G": {
+      "n": 25,
+      "mean": -47.66,
+      "ci95": [
+        -73.6,
+        -20.9
+      ]
+    },
+    "G2": {
+      "n": 25,
+      "mean": -18.22,
+      "ci95": [
+        -45.9,
+        7.5
+      ]
+    },
+    "H": {
+      "n": 25,
+      "mean": 2.02,
+      "ci95": [
+        -43.9,
+        43.2
+      ]
+    }
+  },
+  "pooled_contrasts": {
+    "G2-S": {
+      "n": 25,
+      "mean": -30.28,
+      "ci95": [
+        -60.5,
+        -0.9
+      ]
+    },
+    "G2-H": {
+      "n": 25,
+      "mean": -20.24,
+      "ci95": [
+        -64.1,
+        26.6
+      ]
+    }
+  },
+  "gate": {
+    "nonnegative_vs_B": false,
+    "noninferior_vs_S": false,
+    "halved_regrets": true,
+    "test_regrets": {
+      "S": 8,
+      "G2": 4
+    }
+  },
+  "passed": false
+}

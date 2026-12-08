@@ -260,7 +260,7 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                         break
                     c = claims.pop(0)
                     by_pid = {p.pid: p for p in A + I + pool}
-                    guard = (lambda c: st.legacy_auto_blockers(c, by_pid, params)) if policy in ("G", "Gcap") else (lambda c: st.auto_blockers(c, by_pid, params, our_players=A + I))
+                    guard = (lambda c: st.legacy_auto_blockers(c, by_pid, params)) if policy in ("G", "Gcap") or params.get("legacy_diagnostics") else (lambda c: st.auto_blockers(c, by_pid, params, our_players=A + I))
                     why = guard(c)
                     if guarded and c.drop is not None and c.drop not in {p.pid for p in A}:
                         why.append("depends on unfiled prior line")

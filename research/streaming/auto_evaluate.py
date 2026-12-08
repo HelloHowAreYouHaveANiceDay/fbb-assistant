@@ -12,7 +12,7 @@ import sim
 from evaluate import boot, summary, totals
 
 OUT = Path(__file__).resolve().parent / 'out'
-PARAMS = {'protect_top_n': 9, 'min_gain': 4.0, 'auto_drop_max_owned': 40.0}
+PARAMS = {'protect_top_n': 9, 'min_gain': 4.0, 'auto_drop_max_owned': 40.0, 'legacy_diagnostics': True}
 LAST = {2027: 5}  # freeze: cached daily truth ends during matchup 6
 
 
@@ -24,7 +24,7 @@ def future(C, pid, day, n):
             'censored': end > max(C.S.game_days)}
 
 
-def diagnostics(C, run):
+def diagnostics(C, run, future_fn=future):
     rows = []
     for x in run['log']:
         if x['status'] not in ('EXECUTED', 'FORCED_IR_DROP') or x['drop'] is None:
@@ -37,13 +37,13 @@ def diagnostics(C, run):
         d = {**x, 'already_other_owned': already, 'other_teams_96h': sorted(owners), 'reclaimed': bool(owners),
              'ownership_censored': C.S.sp(day) + 4 > max(C.S.daily)}
         for n in (14, 28):
-            drop, add = future(C, pid, day, n), future(C, x['add'], day, n)
+            drop, add = future_fn(C, pid, day, n), future_fn(C, x['add'], day, n)
             d[str(n)] = {'drop': drop, 'add': add}
             d['regret' + str(n)] = (bool(owners) and not d['ownership_censored']
                 and not drop['censored'] and not add['censored']
                 and drop['ppg'] is not None and add['ppg'] is not None and drop['ppg'] > add['ppg'])
         ds = d['14']['drop']
-        roster_scores = sorted([future(C, p, day, 14)['total'] for p in x.get('roster', [])], reverse=True)
+        roster_scores = sorted([future_fn(C, p, day, 14)['total'] for p in x.get('roster', [])], reverse=True)
         d['top9_regret'] = (bool(owners) and not d['ownership_censored'] and not ds['censored']
                             and len(roster_scores) >= 9 and ds['total'] >= roster_scores[8])
         d['regret'] = d['regret14'] or d['regret28'] or d['top9_regret']

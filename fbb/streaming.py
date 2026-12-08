@@ -59,7 +59,6 @@ DEFAULT_LEVERS = {
     "min_bid": 0,
     "auto_protect_top_n": 11,     # G2 automatic filter; tuned on 2025 only (independent of recommendation core)
     "auto_drop_max_owned": 100.0,  # auto-submit never drops a man rostered in more than this % of ESPN leagues
-    "auto_max_ros_downgrade": 0.0,  # ...nor one projecting more pts/game (rest of season) than the add
     "cap_planning": True,        # value windows / plan lineups with the games-cap DP
     "cap_safety_games": 0,       # plan as if the cap were this many games lower
     "p_play_healthy": 1.0,       # availability multipliers by ESPN/NBA status for TODAY's value
@@ -380,9 +379,9 @@ def legacy_auto_blockers(claim: "Claim", roster: dict, levers: dict | None = Non
         why.append(f"{y.name} is {y.owned:.0f}% rostered across ESPN (> {lv['auto_drop_max_owned']}%)")
     if (y.injury or "ACTIVE") not in ("ACTIVE", "NORMAL", ""):
         why.append(f"{y.name} is {y.injury} -- injured men get a human look")
-    if x is not None and y.ros > x.ros + lv["auto_max_ros_downgrade"]:
+    if x is not None and y.ros > x.ros + lv.get("auto_max_ros_downgrade", 0.0):
         why.append(f"{y.name} projects {y.ros:.1f}/g vs {x.name} {x.ros:.1f}/g rest of season")
-    if x is not None and y.espn_ros > x.espn_ros + lv["auto_max_ros_downgrade"]:
+    if x is not None and y.espn_ros > x.espn_ros + lv.get("auto_max_ros_downgrade", 0.0):
         why.append(f"ESPN projects {y.name} {y.espn_ros:.1f}/g vs {x.name} {x.espn_ros:.1f}/g")
     if x is not None and x.ros < 0.01:
         why.append(f"{x.name} has no rest-of-season projection")

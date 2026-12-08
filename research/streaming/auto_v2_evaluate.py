@@ -3,11 +3,12 @@
 Run --tune first and commit selected tuning artifact before --test.
 """
 import argparse
+import datetime as dt
 import json
 from pathlib import Path
 
 import sim
-from auto_evaluate import audit, diagnostics
+from auto_evaluate import audit, diagnostics, future
 from evaluate import boot, summary, totals
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,8 +18,18 @@ PARAMS = {'protect_top_n': 9, 'min_gain': 4.0, 'auto_drop_max_owned': 40.0}
 ARMS = ('B', 'S', 'G', 'G2', 'H')
 
 
+def observed_future(C, pid, day, n):
+    value = future(C, pid, day, n)
+    # Scheduled rows can extend beyond played box scores. Never call that observed.
+    if not hasattr(C, '_last_observed_box'):
+        C._last_observed_box = max(d for _, d in C.S.fp)
+    end = (dt.date.fromisoformat(day) + dt.timedelta(days=n)).isoformat()
+    value['censored'] = end > C._last_observed_box
+    return value
+
+
 def diag(C, run):
-    d = diagnostics(C, run)
+    d = diagnostics(C, run, future_fn=observed_future)
     rows = d.pop('rows')
     claims = [r for r in rows if r['status'] == 'EXECUTED']
     regrets = [r for r in claims if r['regret14'] or r['regret28']]
@@ -78,7 +89,16 @@ def test():
         season = {a: summary(C, r, runs['B']) for a, r in runs.items()}
         season['diagnostics'] = {a: diag(C, runs[a]) for a in ('S', 'G', 'G2', 'H')}
         season['contrasts'] = {'G2-' + b: contrast(totals(runs['G2']), totals(runs[b])) for b in ('B', 'S', 'H')}
-        season['coverage'] = {'last_roster_date': C.S.date(max(C.S.daily)), 'last_box_date': max(C.S.game_days)}
+        season['coverage'] = {'last_roster_date': C.S.date(max(C.S.daily)),
+                              'last_scheduled_date': max(C.S.game_days),
+                              'last_box_date': max(d for _, d in C.S.fp)}
+        replay_dates = {C.S.date(sp) for sp in C.sps}
+        def in_replay(ts):
+            return dt.datetime.fromtimestamp(ts / 1000, sim.ET).date().isoformat() in replay_dates
+        season['B']['historical_roster_removals'] = sum(team == sim.OUR_TEAM and in_replay(ts)
+                                                       for ts, team, _ in C.R.drops())
+        season['B']['historical_adds'] = sum(team == sim.OUR_TEAM and in_replay(ts)
+                                           for ts, team, _, _ in C.R.adds())
         result['seasons'][str(year)] = season
         if year != 2025:
             for a in ARMS:
