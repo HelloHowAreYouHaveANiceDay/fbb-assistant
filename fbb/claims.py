@@ -211,6 +211,7 @@ def cmd_recommend(a) -> int:
                         if not streaming.auto_blockers(streaming.Claim(add=p, drop=c.drop, bid=c.bid, gain=g), by_pid, lv)]
         safe.append(i)
     filed = None
+    filing_error = None
     if auto and safe:
         live = live_pending(x["team_id"], x["period"])
         if live:
@@ -222,6 +223,7 @@ def cmd_recommend(a) -> int:
             try:
                 filed = file_claims(con, pid, set(safe), x["team_id"], auto=True)
             except RuntimeError as exc:
+                filing_error = str(exc)
                 filed = recorded_results(con, pid)
                 held.update({i: [str(exc)] for i in safe})
     mode = "AUTO" if auto else ("PAUSED -- recommend only" if paused and lv["auto_claims"] == "on" else "RECOMMEND ONLY -- reply to confirm")
@@ -251,7 +253,9 @@ def cmd_recommend(a) -> int:
         print(f"  Verified pending: {sum(bool(r.get('verified')) for r in filed)} of {len(filed)} attempted claim(s). Reply 'cancel #{pid}' before 9 AM PT to pull only this plan's claims.")
     if auto and held:
         print(f"  Reply 'approve #{pid} " + ",".join(str(i) for i in held) + "' to file the held line(s).")
-    return 1 if auto and filed is not None and (held or any(not r.get("verified") for r in filed)) else 0
+    expected = sum(1 + len(c.alternates) for i, c in enumerate(rec["claims"], 1) if i in safe)
+    return int(auto and filed is not None and bool(filing_error or len(filed) != expected
+                                                  or any(not r.get("verified") for r in filed)))
 
 
 def claim_signature(x):
@@ -493,9 +497,6 @@ def main(argv=None) -> int:
                 "cancel": cmd_cancel}[a.cmd](a)
     except (RuntimeError, BlockingIOError) as e:
         print(f"fbb claims: stopped safely: {e}")
-        return 3
-    except espn.NotLoggedIn as e:
-        print(f"fbb claims: {e}")
         return 3
 
 

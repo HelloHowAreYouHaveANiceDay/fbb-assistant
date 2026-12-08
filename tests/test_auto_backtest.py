@@ -10,6 +10,7 @@ from fbb import espn
 HERE = pathlib.Path(__file__).resolve().parents[1] / 'research' / 'streaming'
 sys.path.insert(0, str(HERE))
 spec = importlib.util.spec_from_file_location('auto_sim_test_module', HERE / 'sim.py')
+assert spec is not None and spec.loader is not None
 sim = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sim)
 

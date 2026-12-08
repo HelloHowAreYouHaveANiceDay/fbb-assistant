@@ -31,11 +31,8 @@ def diagnostics(C, run):
             continue
         day, pid = x['date'], x['drop']
         ts = sim.noon_ms(day)
-        owners = set()
-        for hours in (0, 24, 48, 72, 96):
-            for team, roster in C.R.at(ts + hours * 3600000).items():
-                if team != sim.OUR_TEAM and pid in roster:
-                    owners.add(team)
+        owners = {team for acquired, team, player, _ in C.R.adds()
+                  if player == pid and team != sim.OUR_TEAM and ts <= acquired - 1 <= ts + 96 * 3600000}
         already = any(pid in roster for team, roster in C.R.at(ts).items() if team != sim.OUR_TEAM)
         d = {**x, 'already_other_owned': already, 'other_teams_96h': sorted(owners), 'reclaimed': bool(owners),
              'ownership_censored': C.S.sp(day) + 4 > max(C.S.daily)}
@@ -87,11 +84,13 @@ def main():
     for year in (2025, 2026, 2027):
         C = sim.Ctx(year, last_matchup=LAST.get(year))
         runs = {}
-        for policy in ('B', 'S', 'G', 'H'):
+        for policy in ('B', 'S', 'G', 'H', 'Gcap'):
             runs[policy] = sim.run(C, policy, PARAMS)
             print(year, policy, runs[policy]['season_adds'], flush=True)
+        runs['S0'] = sim.run(C, 'S', {**PARAMS, 'min_gain': 0.0})
+        print(year, 'S0 (prior study settings)', runs['S0']['season_adds'], flush=True)
         res = {p: summary(C, run, runs['B']) for p, run in runs.items()}
-        res['diagnostics'] = {p: diagnostics(C, runs[p]) for p in ('S', 'G', 'H')}
+        res['diagnostics'] = {p: diagnostics(C, runs[p]) for p in ('S', 'G', 'H', 'Gcap')}
         res['last_roster_date'] = C.S.date(max(C.S.daily))
         res['last_box_date'] = max(C.S.game_days)
         # Historical $1 FAAB / $40 season-budget sensitivity; no optimization.
@@ -101,7 +100,7 @@ def main():
         result['seasons'][year] = res
         (OUT / 'auto_results.json').write_text(json.dumps(result, indent=1))
         if year != 2025:
-            for a, b in (('S', 'B'), ('G', 'B'), ('H', 'B'), ('G', 'S'), ('G', 'H')):
+            for a, b in (('S', 'B'), ('S0', 'B'), ('G', 'B'), ('H', 'B'), ('G', 'S'), ('G', 'S0'), ('G', 'H'), ('Gcap', 'B')):
                 aa, bb = totals(runs[a]), totals(runs[b])
                 pooled[a + '-' + b].extend(aa[k] - bb[k] for k in aa)
     result['pooled_tests'] = {key: {'n': len(v), 'mean': round(sum(v) / len(v), 2), 'ci95': boot(v)} for key, v in pooled.items()}

@@ -367,7 +367,7 @@ def auto_blockers(claim: "Claim", roster: dict, levers: dict | None = None) -> l
     why = []
     y = roster.get(claim.drop) if claim.drop else None
     x = roster.get(claim.add)
-    if x is None or not math.isfinite(x.ros) or x.ros < 0.01:
+    if x is None or not math.isfinite(x.ros) or not math.isfinite(x.espn_ros) or x.ros < 0.01:
         why.append("add missing a valid rest-of-season projection")
     if y is None:
         return why if claim.drop is None else why + ["drop not on our roster"]

@@ -158,12 +158,12 @@ def games_in(C: Ctx, team, start: dt.date, n: int) -> int:
 
 def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | None = None) -> dict:
     S = C.S
-    streams = policy in ("S", "SC", "G", "H")
-    guarded = policy == "G"
+    streams = policy in ("S", "SC", "G", "Gcap", "H")
+    guarded = policy in ("G", "Gcap")
     process_number = 0
     cap_lineup = policy in ("BC", "SC")
     params = st.levers_of(levers)
-    params["cap_planning"] = policy == "SC"
+    params["cap_planning"] = policy in ("SC", "Gcap")
     active, ir = list(C.draft), []
     our_drops: dict[int, int] = {}
     res = {mp: {"pts": 0.0, "gp": 0, "adds": 0, "failed": 0, "forced_drops": 0, "ir_locked_processes": 0}
@@ -225,6 +225,7 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                 if st.ir_locked(I):
                     r["ir_locked_processes"] += 1
                 queue = None
+                auto_lines = 0
                 for _ in range(12):
                     if continue_process:
                         break
@@ -250,7 +251,7 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                     if guarded:
                         if queue is None:
                             queue = st.recommend_claims(A, I, pool, window, mdates, gp_so_far, cap,
-                                                       st.MATCHUP_ADD_LIMIT - r["adds"], params, max_claims=2)
+                                                       st.MATCHUP_ADD_LIMIT - r["adds"], params)
                         claims = queue
                     else:
                         claims = st.recommend_claims(A, I, pool, window, mdates, gp_so_far, cap,
@@ -260,9 +261,15 @@ def run(C: Ctx, policy: str, levers: dict | None = None, season_add_cap: int | N
                     c = claims.pop(0)
                     by_pid = {p.pid: p for p in A + I + pool}
                     why = st.auto_blockers(c, by_pid, params)
+                    if guarded and c.drop is not None and c.drop not in {p.pid for p in A}:
+                        why.append("depends on unfiled prior line")
+                    if guarded and auto_lines >= 2:
+                        break
                     if guarded and why:
                         log.append({"date": D, "add": c.add, "drop": c.drop, "status": "HELD", "reasons": why})
                         continue
+                    if guarded:
+                        auto_lines += 1
                     if guarded and c.add in C.real_adds.get(D, ()):
                         backups = [pid for pid, gain in c.alternates if pid not in C.real_adds.get(D, ())
                                    and not st.auto_blockers(st.Claim(pid, c.drop, c.bid, gain), by_pid, params)]

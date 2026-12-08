@@ -96,6 +96,22 @@ class FilingSafety(unittest.TestCase):
         self.fresh['period'] = 81
         with self.assertRaisesRegex(RuntimeError,'scoring period'): c.file_claims(self.con,1,{1},1)
 
+    def test_changed_budget_blocks(self):
+        self.fresh['faab_left'] = -1
+        with self.assertRaisesRegex(RuntimeError,'budget'): c.file_claims(self.con,1,{1},1)
+        self.submit.assert_not_called()
+
+    def test_exhausted_matchup_adds_block(self):
+        self.fresh['adds_used'] = 7
+        with self.assertRaisesRegex(RuntimeError,'acquisition'): c.file_claims(self.con,1,{1},1)
+        self.submit.assert_not_called()
+
+    def test_prior_unknown_outcome_blocks_new_auto_plan(self):
+        self.con.execute('INSERT INTO claim_plan(id,process_date,submit_result) VALUES (2,?,?)',
+                         (self.plan['process'], json.dumps([{'claim':1,'status':None}]))); self.con.commit()
+        with self.assertRaisesRegex(RuntimeError,'unresolved'): c.file_claims(self.con,1,{1},1,auto=True)
+        self.submit.assert_not_called()
+
     def test_empty_and_bad_selections_block(self):
         for only in (set(),{99}):
             with self.assertRaisesRegex(RuntimeError,'selection'): c.file_claims(self.con,1,only,1)
